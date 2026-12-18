@@ -86,30 +86,49 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- PREMX Responsive Intro Video Splash (Mobile + Windows) -->
+<!-- PREMX Responsive Intro Video Splash (Fixed Autoplay) -->
   <div id="premxSplashScreen" class="fixed inset-0 z-[9999] bg-[#08090d] flex items-center justify-center transition-opacity duration-700 overflow-hidden">
-    <video id="premxSplashVideo" autoplay muted playsinline preload="auto" class="w-full h-full object-cover"></video>
+    <video id="premxSplashVideo" autoplay muted playsinline webkit-playsinline preload="auto" class="w-full h-full object-cover"></video>
   </div>
   <script>
     (function () {
       const splash = document.getElementById("premxSplashScreen");
       const vid = document.getElementById("premxSplashVideo");
       const isMobilePortrait = window.innerHeight >= window.innerWidth;
+      let closed = false;
 
       const hideSplash = () => {
-        if (!splash) return;
+        if (closed || !splash) return;
+        closed = true;
         splash.classList.add("opacity-0", "pointer-events-none");
         setTimeout(() => splash.remove(), 750);
       };
 
       if (vid) {
-        vid.src = isMobilePortrait ? "splash-mobile.mp4" : "splash-desktop.mp4";
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.playsInline = true;
+        vid.src = isMobilePortrait ? "./splash-mobile.mp4" : "./splash-desktop.mp4";
         vid.load();
-        vid.play().catch(() => {});
+
+        vid.onplaying = () => {
+          setTimeout(hideSplash, 6000);
+        };
         vid.onended = hideSplash;
-        vid.onerror = hideSplash;
+        vid.onerror = () => {
+          console.error("Splash video load error:", vid.src);
+          hideSplash();
+        };
+
+        const playPromise = vid.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => hideSplash());
+        }
       }
-      setTimeout(hideSplash, 5800);
+      // Fallback agar video 4 second tak load hi na ho paye
+      setTimeout(() => {
+        if (vid && vid.readyState < 2) hideSplash();
+      }, 4000);
     })();
   </script>
   <!-- Ambient Top Backdrop Glow -->
