@@ -3226,6 +3226,17 @@
 
       requestAnimationFrame(engineLoop);
     };
+
+    function togglePartyModesSection() {
+      const wrapper = document.getElementById("partyModesCollapsibleWrapper");
+      const label = document.getElementById("toggleModesLabel");
+      const arrow = document.getElementById("toggleModesArrow");
+      if (!wrapper) return;
+      wrapper.classList.toggle("hidden");
+      const isHidden = wrapper.classList.contains("hidden");
+      if (label) label.textContent = isHidden ? "Show Modes" : "Hide Modes";
+      if (arrow) arrow.classList.toggle("rotate-180", !isHidden);
+    }
   </script>
 </body>
 </html>
