@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREMX // The aux, handled</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #08090d;
+      --card-surface: #11131b;
+      --card-border: #1e222f;
+      --party-accent: #f59e0b;
+      --party-accent-rgb: 245, 158, 11;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Clean horizontal scrollbars for touch swipe bars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .studio-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: #0b0d13;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: #242938;
+      border-radius: 9999px;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: vinylSpin 18s linear infinite;
+    }
+
+    .dynamic-party-glow {
+      box-shadow: 0 0 55px -15px rgba(var(--party-accent-rgb), 0.32);
+      border-color: rgba(var(--party-accent-rgb), 0.35);
+    }
+
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1c202c;
+      height: 5px;
+      border-radius: 999px;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: rgb(var(--party-accent-rgb));
+      cursor: pointer;
+      border: 2px solid #08090d;
+      box-shadow: 0 0 10px rgba(var(--party-accent-rgb), 0.8);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Ambient Top Backdrop Glow -->
+  <div id="ambientBackdrop" class="pointer-events-none fixed inset-x-0 top-0 h-80 opacity-25 transition-all duration-700"
+    style="background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(245, 158, 11, 0.45), transparent);">
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STUDIO HEADER                                                     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#08090d]/90 backdrop-blur-xl border-b border-[#1e222f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+
+      <!-- Brand Emblem & Status -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="brandLogoBadge" class="w-10 h-10 rounded-2xl bg-[#0c1220] border border-cyan-400/40 flex items-center justify-center shadow-[0_0_24px_-4px_rgba(0,242,255,0.4)] transition-all duration-500 shrink-0 relative overflow-hidden">
+            <svg id="brandLogoIcon" class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="premxChrome" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00F2FF" />
+                  <stop offset="35%" stop-color="#F8FAFC" />
+                  <stop offset="68%" stop-color="#94A3B8" />
+                  <stop offset="100%" stop-color="#D946EF" />
+                </linearGradient>
+                <linearGradient id="premxEq" x1="25" y1="22" x2="41" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00F2FF" />
+                  <stop offset="100%" stop-color="#D946EF" />
+                </linearGradient>
+              </defs>
+              <path d="M4 32H11L13.5 26L16 38L18.5 29L20.5 32" stroke="#00F2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M44 32L46 28L48.5 37L51 25L53.5 32H60" stroke="#D946EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M21 14H35C42.1797 14 48 19.8203 48 27C48 34.1797 42.1797 40 35 40H27V50L21 54V14Z" stroke="url(#premxChrome)" stroke-width="3.4" stroke-linejoin="round" />
+              <rect x="27" y="24" width="2.3" height="8" rx="1.15" fill="#00F2FF" />
+              <rect x="30.8" y="21" width="2.3" height="14" rx="1.15" fill="url(#premxEq)" />
+              <rect x="34.6" y="19" width="2.3" height="18" rx="1.15" fill="url(#premxEq)" />
+              <rect x="38.4" y="22" width="2.3" height="12" rx="1.15" fill="#D946EF" />
+              <rect x="42.2" y="25" width="2.3" height="6" rx="1.15" fill="#E879F9" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300 bg-clip-text text-transparent">PREMX</span>
+              <span class="text-zinc-600 font-bold">//</span>
+              <span class="text-xs font-medium text-zinc-400 hidden sm:inline">The aux, handled</span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-mono-tech font-bold text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                SMART TUNE-MIX
+              </span>
+            </div>
+            <p id="activeContextSummary" class="text-[11px] font-mono-tech text-zinc-400 mt-0.5">
+              Mode: <span class="text-amber-400 font-semibold">Indian Wedding</span> · Lang: <span class="text-zinc-200">All Mix</span>
+            </p>
+          </div>
+        </div>
+
+        <label class="lg:hidden cursor-pointer px-3 py-1.5 rounded-xl bg-[#11131b] hover:bg-[#191c28] border border-[#242938] text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition active:scale-95">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>MP3s</span>
+          <input type="file" accept="audio/*" multiple class="hidden" onchange="handleLocalAudioUpload(this.files)" />
+        </label>
+      </div>
+
+      <!-- Search Bar & Local Upload -->
+      <div class="flex items-center gap-2.5 flex-1 max-w-2xl">
+        <div class="relative flex-1" id="searchContainer">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+          </svg>
+          <input id="songSearchInput" type="text"
+            oninput="handleSearchInput(this.value)"
+            onfocus="openSearchDropdown()"
+            placeholder="Search any Hindi, Punjabi, Rajasthani, English song or artist..."
+            class="w-full pl-10 pr-16 py-2 rounded-xl bg-[#11131b] border border-[#232736] focus:border-amber-500/60 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[10px] font-mono-tech text-zinc-300">
+            ESC
+          </button>
+
+          <div id="searchResultsPanel" class="hidden absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl bg-[#11131b]/98 backdrop-blur-2xl border border-[#272c3d] shadow-2xl overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-[#1e222f] flex items-center justify-between bg-[#0c0e14]">
+              <span id="searchStatusLabel" class="text-[11px] font-mono-tech text-zinc-400">Type to search catalog...</span>
+              <button onclick="closeSearchDropdown()" class="text-[11px] font-mono-tech text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-zinc-800/70">Close</button>
+            </div>
+            <div id="searchResultsList" class="max-h-80 overflow-y-auto studio-scroll p-2 space-y-1.5"></div>
+          </div>
+        </div>
+
+        <label class="hidden lg:flex cursor-pointer shrink-0 px-3.5 py-2 rounded-xl bg-[#11131b] hover:bg-[#181b26] border border-[#232736] hover:border-zinc-600 text-xs font-semibold text-zinc-200 items-center gap-2 transition active:scale-95">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>+ Upload MP3s</span>
+          <input type="file" accept="audio/*" multiple class="hidden" onchange="handleLocalAudioUpload(this.files)" />
+        </label>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. MULTI-LANGUAGE & REGIONAL MIX SELECTOR                             -->
+    <!-- ===================================================================== -->
+    <div class="border-t border-[#1e222f]/80 bg-[#0a0c12]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-zinc-400 shrink-0 mr-1">LANGUAGES:</span>
+        <div id="languagePillsContainer" class="flex items-center gap-1.5"></div>
+      </div>
+    </div>
+
+ <!-- 2. HORIZONTAL SIDE-SCROLLABLE 24 PARTY MODES + EXPANDABLE SUB-EVENTS -->
+    <div class="border-t border-[#1e222f]/80 bg-[#090b10]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 space-y-2">
+        <!-- Top Row: Sirf Title aur Hide/Show Button -->
+        <div class="flex items-center justify-between gap-2">
+          <span id="modesHeaderCountLabel" class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-amber-400 shrink-0">
+            PARTY MODES (24) · SWIPE →
+          </span>
+
+          <button onclick="togglePartyModesSection()" id="toggleModesBtn"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161923] hover:bg-[#1f2433] border border-[#282e40] text-[10px] font-mono-tech font-bold text-zinc-200 transition active:scale-95 shrink-0">
+            <span id="toggleModesLabel">Hide Modes</span>
+            <svg id="toggleModesArrow" class="w-3 h-3 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Wrapper -->
+        <div id="partyModesCollapsibleWrapper" class="space-y-1.5">
+          <!-- Horizontal Side-Scrollable Strip -->
+          <div id="partyModesGrid" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Swipe Sideways Hint Line (Ab Modes ke neeche hai) -->
+          <p id="subEventStatusHint" class="text-[10px] font-mono-tech text-zinc-400">
+            Swipe sideways &amp; tap any mode for sub-events
+          </p>
+
+          <!-- Expandable Sub-Events Drawer -->
+          <div id="subEventsDrawer" class="hidden pt-2 border-t border-[#1e222f] transition-all duration-300">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="drawerPartyTitle" class="text-[11px] font-mono-tech font-bold uppercase tracking-wider text-amber-400">
+                  INDIAN WEDDING SUB-EVENTS:
+                </span>
+                <span id="drawerActiveSubBadge" class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono-tech text-zinc-300">
+                  All Sub-Events Mix
+                </span>
+              </div>
+              <button onclick="closeSubEventsDrawer()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#161923] hover:bg-[#1f2433] border border-[#282e40] text-[10px] font-mono-tech font-semibold text-zinc-300 transition">
+                <span>Close</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                </svg>
+              </button>
+            </div>
+            <div id="subEventsPillsGrid" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. VIBE FINE-TUNERS (Also dynamically shapes Smart Tune Length!)      -->
+    <!-- ===================================================================== -->
+    <div class="border-t border-[#1e222f]/80 bg-[#0b0d13]/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-zinc-400 shrink-0 mr-1">VIBE TUNE:</span>
+        <div id="vibeTuneContainer" class="flex items-center gap-1.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN DUAL-DECK AUTONOMOUS DJ CONSOLE                                  -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / PRIMARY CARD: NOW PLAYING (7 Columns) -->
+    <section id="nowPlayingCard" class="lg:col-span-7 rounded-3xl bg-[#11131b]/95 backdrop-blur-xl border border-[#1e222f] p-4 sm:p-6 dynamic-party-glow transition-all duration-500 space-y-4">
+
+      <!-- Top Deck Telemetry Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="activeDeckBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-[11px] font-mono-tech font-bold text-amber-300">
+            DECK A LIVE
+          </span>
+          <span id="nowLanguageBadge" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono-tech font-semibold text-zinc-200">
+            HINDI / MIX
+          </span>
+          <span id="nowBpmBadge" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono-tech text-zinc-300">
+            124 BPM
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="nowHookModeBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono-tech font-bold text-emerald-400">
+            SMART TUNE-FIT
+          </span>
+          <button onclick="replenishQueue(true)" title="Sync Fresh Online Hits"
+            class="p-1.5 rounded-lg bg-[#181b26] hover:bg-[#222635] border border-[#282d3e] text-zinc-300 hover:text-white transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Album Art + Track Info + Live Visualizer + Synced Lyrics -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center">
+          <div id="artOuterRing" class="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/35 transition-colors duration-500"></div>
+          <div id="artSpinWrapper" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-[#1a1e2b] shadow-2xl relative bg-zinc-900">
+            <img id="nowArtwork"
+              src="https://placehold.co/600x600/11131b/f59e0b?text=PREMX+DJ"
+              onerror="this.src='https://placehold.co/600x600/11131b/f59e0b?text=PREMX+DJ'"
+              alt="Now Playing"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 m-auto w-7 h-7 rounded-full bg-[#08090d] border-2 border-zinc-700 shadow-inner"></div>
+          </div>
+          <span id="nowSubEventPill" class="absolute -bottom-1 px-2.5 py-0.5 rounded-full bg-[#08090d] border border-[#262b3b] text-[10px] font-mono-tech font-bold text-amber-300 shadow">
+            SMART TUNE
+          </span>
+        </div>
+
+        <div class="flex-1 min-w-0 w-full text-center sm:text-left space-y-2">
+          <div>
+            <h1 id="nowTitle" class="text-lg sm:text-2xl font-extrabold text-white truncate">
+              PREMX Autonomous AI DJ
+            </h1>
+            <p id="nowArtist" class="text-xs sm:text-sm text-zinc-400 truncate mt-0.5">
+              Press Start Auto-DJ for tune-adaptive &amp; full-length mixing
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#090b10] border border-[#1c202d] p-2">
+            <div class="flex items-center justify-between text-[10px] font-mono-tech text-zinc-500 mb-1">
+              <span>LIVE DSP SPECTRUM</span>
+              <span id="crossfadeCountdownLabel" class="text-cyan-400">Standby deck ready</span>
+            </div>
+            <canvas id="visualizerCanvas" class="w-full h-11 block rounded-lg"></canvas>
+          </div>
+
+          <div class="rounded-2xl bg-[#090b10]/95 border border-[#1c202d] px-3 py-2">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span id="lyricsSyncBadge" class="text-[9px] font-mono-tech font-bold uppercase tracking-wider text-cyan-300">
+                  SMART TUNE-ADAPTIVE
+                </span>
+              </div>
+              <span id="lyricWindowSummaryBadge" class="text-[9px] font-mono-tech text-emerald-400 font-semibold">
+                Sizing to tune...
+              </span>
+            </div>
+            <p id="lyricCurrentLine" class="text-xs sm:text-sm font-bold text-white truncate">
+              Auto-adjusts mix duration to your active Vibe Tune &amp; Mode
+            </p>
+            <p id="lyricNextLine" class="text-[11px] text-zinc-500 truncate mt-0.5">
+              Switch to "Full Song" anytime for complete 0:00 → outro playback
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="relative w-full h-2.5 rounded-full bg-[#090b10] border border-[#1e222f] overflow-hidden">
+          <div id="lyricStanzaHighlight" class="absolute inset-y-0 left-[5%] right-[5%] bg-cyan-400/10 border-x border-cyan-400/45 pointer-events-none transition-all duration-500"></div>
+          <div id="nowProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-amber-400 to-emerald-400 transition-all duration-150"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+          <span id="nowElapsed">0:00</span>
+          <span id="nowWindowLabel" class="text-[10px] text-zinc-400">SMART TUNE CUT · FULL LENGTH READY</span>
+          <span id="nowRemaining">-1:00</span>
+        </div>
+      </div>
+
+      <!-- Primary Transport Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <button id="mainPlayPauseBtn" onclick="toggleAutoDjPlayback()"
+          class="sm:col-span-7 py-3 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-amber-500/25 transition active:scale-95">
+          <svg id="playPauseIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span id="playPauseLabel">Start 24/7 Auto-DJ</span>
+        </button>
+
+        <button onclick="triggerManualCrossfade()"
+          class="sm:col-span-5 py-3 px-4 rounded-2xl bg-[#181c28] hover:bg-[#212636] border border-[#2b3145] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+          <span>Crossfade Now</span>
+        </button>
+      </div>
+
+      <!-- Smart Tune Cut & Full Song Selector -->
+      <div class="pt-3 border-t border-[#1e222f] grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <span class="block text-[10px] font-mono-tech font-bold uppercase tracking-wider text-zinc-400">
+            PLAYBACK LENGTH (SMART TUNE / FULL):
+          </span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setCutMode('SMART_TUNE')" data-cut="SMART_TUNE"
+              class="cut-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-bold bg-amber-500 text-zinc-950 transition">
+              Smart Tune
+            </button>
+            <button onclick="setCutMode('LYRIC_SHORT')" data-cut="LYRIC_SHORT"
+              class="cut-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition">
+              1 Stanza
+            </button>
+            <button onclick="setCutMode('LYRIC_EXTENDED')" data-cut="LYRIC_EXTENDED"
+              class="cut-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition">
+              2 Stanzas
+            </button>
+            <button onclick="setCutMode('FULL_SONG')" data-cut="FULL_SONG"
+              class="cut-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition">
+              Full Song
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-[10px] font-mono-tech font-bold uppercase tracking-wider text-zinc-400">
+            TRANSITION CROSSFADE FX:
+          </span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setTransitionFx('BASS_SWAP')" data-fx="BASS_SWAP"
+              class="fx-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition">
+              Bass-Swap
+            </button>
+            <button onclick="setTransitionFx('FILTER_SWEEP')" data-fx="FILTER_SWEEP"
+              class="fx-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition">
+              Filter Sweep
+            </button>
+            <button onclick="setTransitionFx('SMOOTH_FADE')" data-fx="SMOOTH_FADE"
+              class="fx-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition">
+              Smooth Tail
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Crossfader & Master Volume -->
+      <div class="pt-3 border-t border-[#1e222f] grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-mono-tech text-zinc-400">
+            <span>DECK A</span>
+            <span class="text-zinc-300 font-bold">AUTO CROSSFADER</span>
+            <span>DECK B</span>
+          </div>
+          <input id="manualCrossfader" type="range" min="0" max="100" value="0"
+            oninput="handleManualCrossfader(this.value)"
+            class="w-full studio-slider" />
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-mono-tech text-zinc-400">
+            <span>MASTER GAIN</span>
+            <span id="masterVolLabel" class="text-amber-400 font-bold">90%</span>
+          </div>
+          <input id="masterVolumeSlider" type="range" min="0" max="100" value="90"
+            oninput="handleMasterVolume(this.value)"
+            class="w-full studio-slider" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: UP NEXT #1 + LIVE UPCOMING QUEUE (5 Columns) -->
+    <section class="lg:col-span-5 space-y-5">
+
+      <!-- UP NEXT #1 SPOTLIGHT CARD -->
+      <div id="upNextCard" class="rounded-3xl bg-[#11131b]/95 backdrop-blur-xl border border-[#1e222f] p-4 sm:p-5 space-y-3.5 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-[10px] font-mono-tech font-bold text-cyan-300">
+              UP NEXT #1
+            </span>
+            <span id="standbyBufferBadge" class="inline-flex items-center gap-1.5 text-[10px] font-mono-tech font-bold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              PRE-BUFFERED &amp; READY
+            </span>
+          </div>
+
+          <button onclick="swapNextTrack()"
+            class="px-2.5 py-1 rounded-lg bg-[#181c28] hover:bg-[#222738] border border-[#2b3145] text-[11px] font-semibold text-zinc-200 transition active:scale-95">
+            Swap Next
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <img id="nextArtwork"
+            src="https://placehold.co/300x300/11131b/06b6d4?text=UP+NEXT"
+            onerror="this.src='https://placehold.co/300x300/11131b/06b6d4?text=UP+NEXT'"
+            alt="Up Next"
+            class="w-16 h-16 rounded-2xl object-cover border border-white/10 shrink-0 shadow-lg" />
+          <div class="min-w-0 flex-1">
+            <h2 id="nextTitle" class="text-sm sm:text-base font-extrabold text-white truncate">
+              Buffering Next Hit...
+            </h2>
+            <p id="nextArtist" class="text-xs text-zinc-400 truncate mt-0.5">
+              Selecting next song for active mode
+            </p>
+            <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+              <span id="nextLanguageBadge" class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono-tech text-zinc-300">HINDI</span>
+              <span id="nextBpmBadge" class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono-tech text-zinc-400">126 BPM</span>
+              <span id="nextCueNote" class="text-[10px] font-mono-tech text-cyan-400">Smart tune cued</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE UPCOMING QUEUE (With 50-Song Anti-Repeat Guard) -->
+      <div class="rounded-3xl bg-[#11131b]/95 backdrop-blur-xl border border-[#1e222f] p-4 sm:p-5 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs font-mono-tech font-bold uppercase tracking-wider text-zinc-200">
+              LIVE UPCOMING QUEUE
+            </h3>
+            <p id="antiRepeatBadge" class="text-[10px] font-mono-tech text-emerald-400 mt-0.5">
+              Anti-Repeat Active · 0 duplicates filtered
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="resetAntiRepeatHistory()" title="Clear 50-song recent history"
+              class="px-2 py-1 rounded-lg bg-[#181b26] hover:bg-[#232736] border border-[#282d3e] text-[10px] font-mono-tech text-zinc-300 hover:text-white transition">
+              Reset History
+            </button>
+            <span id="queueCountBadge" class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] font-mono-tech font-bold text-amber-400">
+              0 TRACKS
+            </span>
+          </div>
+        </div>
+
+        <div id="upcomingQueueList" class="space-y-2 max-h-[340px] overflow-y-auto studio-scroll pr-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-2xl bg-[#151823]/95 backdrop-blur-xl border border-amber-500/40 shadow-2xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+      <span id="toastMessage" class="text-xs font-semibold text-white">PREMX Engine Ready</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. MULTI-LANGUAGE & REGIONAL CATALOG CONFIGURATION
+     * =========================================================================
+     */
+    const LANGUAGES = [
+      { id: "ALL_MIX", label: "All Mix", sub: "Multi-Lang", langTag: "ALL", queries: ["Bollywood party hits", "Punjabi dance hits", "Top global dance hits"] },
+      { id: "HINDI", label: "Hindi", sub: "Bollywood", langTag: "Hindi", queries: ["Bollywood dance hits", "Arijit Singh hits", "Hindi party songs", "Bollywood wedding songs"] },
+      { id: "PUNJABI", label: "Punjabi", sub: "Bhangra/Pop", langTag: "Punjabi", queries: ["Diljit Dosanjh hits", "AP Dhillon", "Karan Aujla", "Punjabi bhangra hits"] },
+      { id: "RAJASTHANI", label: "Rajasthani & Marwadi", sub: "Folk/DJ", langTag: "Rajasthani", queries: ["Rajasthani folk dance", "Ghoomar song", "Marwadi DJ song", "Chaudhary Coke Studio", "Kesariya Balam"] },
+      { id: "ENGLISH", label: "English", sub: "Global/EDM", langTag: "English", queries: ["Dua Lipa Levitating", "The Weeknd Blinding Lights", "Calvin Harris Summer", "Bruno Mars Uptown Funk", "David Guetta Titanium"] },
+      { id: "HARYANVI", label: "Haryanvi", sub: "Desi Bass", langTag: "Haryanvi", queries: ["52 Gaj Ka Daman", "Teri Aakhya Ka Yo Kajal", "Haryanvi DJ hits", "Sapna Choudhary dance songs"] },
+      { id: "GUJARATI", label: "Gujarati", sub: "Garba/Dandiya", langTag: "Gujarati", queries: ["Chogada", "Kamariya", "Khalasi Aditya Gadhvi", "Gujarati Garba hits", "Dholida"] },
+      { id: "BHOJPURI", label: "Bhojpuri", sub: "Desi Beats", langTag: "Bhojpuri", queries: ["Lollipop Lagelu", "Bhojpuri DJ dance", "Pawan Singh hits", "Khesari Lal Yadav hits"] },
+      { id: "SOUTH", label: "Tamil & Telugu", sub: "Mass Beats", langTag: "Tamil Telugu", queries: ["Arabic Kuthu", "Naatu Naatu", "Vaathi Coming", "Butta Bomma", "Oo Antava"] },
+      { id: "MARATHI", label: "Marathi", sub: "Dhol/Zingaat", langTag: "Marathi", queries: ["Zingaat", "Apsara Aali", "Chandra Marathi", "Marathi DJ hits"] }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. 24 SEPARATE PARTY & OCCASION MODES (EACH WITH STRICT SUB-EVENTS)
+     * =========================================================================
+     */
+    const PARTY_MODES = [
+      {
+        id: "WEDDING",
+        name: "Indian Wedding",
+        shortSub: "12 Shaadi Events",
+        accentHex: "#f59e0b",
+        accentRgb: "245, 158, 11",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["wedding", "shaadi", "mehndi", "haldi", "baraat", "dulhan", "dulha", "sangeet", "shagna", "thumakda", "saajan", "nachde", "bridal", "chudiyan", "ghoomar"],
+        blockKeywords: ["bewafa", "breakup", "judai", "dard", "tadap", "sad", "heartbreak", "funeral"],
+        baseQueries: ["London Thumakda", "Gallan Goodiyaan", "Nachde Ne Saare", "Din Shagna Da", "Sauda Khara Khara", "Kala Chashma", "Morni Banke"],
+        subEvents: [
+          { id: "HALDI", name: "Haldi Ceremony", queries: ["Navrai Majhi", "Genda Phool", "London Thumakda", "Cutiepie", "Kabira", "Sweetheart Kedarnath"] },
+          { id: "MEHNDI", name: "Mehndi Function", queries: ["Mehndi Laga Ke Rakhna", "Mehendi Hai Rachnewali", "Nachde Ne Saare", "Banno", "Gur Naalo Ishq Mitha", "Morni Banke"] },
+          { id: "SANGEET", name: "Sangeet Dance Night", queries: ["Gallan Goodiyaan", "Badtameez Dil", "Kala Chashma", "Kar Gayi Chull", "Bole Chudiyan", "Ghungroo"] },
+          { id: "BARAAT", name: "Baraat Procession", queries: ["Sauda Khara Khara", "Aaj Mere Yaar Ki Shaadi Hai", "Tenu Leke", "Sadi Gali", "Bolo Ta Ra Ra", "Zingaat"] },
+          { id: "BRIDE_ENTRY", name: "Bride Entry", queries: ["Din Shagna Da", "Madhaniya", "Afreen Afreen", "Kabira Encore", "Aaj Sajeya", "Tera Ban Jaunga"] },
+          { id: "GROOM_ENTRY", name: "Groom Entry", queries: ["Khalibali", "Malhari", "Swag Se Swagat", "Tattad Tattad", "Sher Aaya Sher", "Proper Patola"] },
+          { id: "VARMALA", name: "Varmala / Jaimala", queries: ["Raataan Lambiyan", "Kesariya", "Tujh Mein Rab Dikhta Hai", "Jashn-E-Bahaara", "Tum Se Hi", "Pee Loon"] },
+          { id: "PHERAS", name: "Pheras & Sindoor", queries: ["Mangalyam", "Shubhaarambh", "Kudmayi", "Sajdaa", "O Re Piya"] },
+          { id: "RECEPTION", name: "Wedding Reception", queries: ["Raabta", "Zaalima", "Mast Magan", "Tum Hi Ho Bandhu", "Uff Teri Adaa", "Pehla Nasha"] },
+          { id: "COCKTAIL_WED", name: "Cocktail & Bachelor", queries: ["Abhi Toh Party Shuru Hui Hai", "DJ Waley Babu", "Subha Hone Na De", "Saturday Saturday", "Patiala Peg"] },
+          { id: "ROKA", name: "Roka & Engagement", queries: ["Wah Wah Ramji", "Prem Ratan Dhan Payo", "Maahi Ve Kal Ho Naa Ho", "Gal Mitthi Mitthi"] },
+          { id: "VIDAAI", name: "Vidaai Emotional", queries: ["Dilbaro Raazi", "Babul Ki Duayen Leti Ja", "Laadki Sachin Jigar", "Kabira"] }
+        ]
+      },
+      {
+        id: "BIRTHDAY",
+        name: "Birthday Party",
+        shortSub: "8 B'day Moments",
+        accentHex: "#ec4899",
+        accentRgb: "236, 72, 153",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["birthday", "party", "celebration", "happy", "dance", "disco", "jhoom", "nach", "swag", "cake"],
+        blockKeywords: ["vidaai", "bewafa", "judai", "funeral", "sad"],
+        baseQueries: ["Happy Birthday Bollywood song", "Baar Baar Din Yeh Aaye", "Abhi Toh Party Shuru Hui Hai", "Birthday Bash", "Kala Chashma", "Uptown Funk"],
+        subEvents: [
+          { id: "CAKE_CUT", name: "Cake Cutting Moment", queries: ["Baar Baar Din Yeh Aaye", "Happy Birthday To You Bollywood", "Birthday Bash Yo Yo Honey Singh", "Happy Birthday Katy Perry"] },
+          { id: "BDAY_ENTRY", name: "Birthday Star Entry", queries: ["Swag Se Swagat", "Tamma Tamma Again", "24K Magic Bruno Mars", "Starboy The Weeknd", "Sher Aaya Sher"] },
+          { id: "KIDS_BDAY", name: "Kids Birthday Fun", queries: ["Bum Bum Bole", "Lakdi Ki Kathi", "Chota Bheem", "Happy Pharrell Williams", "Zoobi Doobi"] },
+          { id: "TEEN_BASH", name: "Teen & Sweet 16", queries: ["Levitating Dua Lipa", "Bijlee Bijlee", "Lover Diljit Dosanjh", "Excuses AP Dhillon", "Shape of You"] },
+          { id: "MILESTONE_25_50", name: "18th / 25th / 50th Milestone", queries: ["Gallan Goodiyaan", "Senorita ZNMD", "Sooraj Dooba Hain", "Celebration Kool and the Gang", "Ilahi"] },
+          { id: "FRIENDS_TOAST", name: "Friends Squad Toast", queries: ["Tera Yaar Hoon Main", "Yaaron KK", "Atrangi Yaari", "Dil Chahta Hai", "Woh Din Chhichhore"] },
+          { id: "SURPRISE_REVEAL", name: "Surprise Reveal", queries: ["Aaj Ki Party", "Nashe Si Chadh Gayi", "Ghungroo", "Uptown Funk", "Subha Hone Na De"] },
+          { id: "BDAY_DANCE", name: "Open Floor Dance", queries: ["Badtameez Dil", "Saturday Saturday", "Chammak Challo", "Kar Gayi Chull", "Bom Diggy Diggy"] }
+        ]
+      },
+      {
+        id: "ANNIVERSARY",
+        name: "Anniversary",
+        shortSub: "8 Couple Sets",
+        accentHex: "#f43f5e",
+        accentRgb: "244, 63, 94",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["love", "ishq", "pyar", "rab", "tum", "tera", "pehla", "saath", "perfect", "romantic", "couple", "dil"],
+        blockKeywords: ["bewafa", "breakup", "judai", "item", "hardstyle", "dubstep"],
+        baseQueries: ["Tujh Mein Rab Dikhta Hai", "Kesariya", "Raataan Lambiyan", "Perfect Ed Sheeran", "Tum Se Hi", "Pehla Nasha"],
+        subEvents: [
+          { id: "COUPLE_WALTZ", name: "Couple First Dance", queries: ["Perfect Ed Sheeran", "Raataan Lambiyan", "Tujh Mein Rab Dikhta Hai", "All of Me John Legend", "Tum Se Hi"] },
+          { id: "SILVER_25", name: "25th Silver Jubilee", queries: ["Pehla Nasha", "Tujhe Dekha Toh", "Ek Ladki Ko Dekha", "Ae Mere Humsafar", "Mere Haath Mein"] },
+          { id: "GOLDEN_50", name: "50th Golden Jubilee", queries: ["Pal Pal Dil Ke Paas", "Kora Kagaz Tha Yeh Man Mera", "Abhi Na Jao Chhod Kar", "Lag Ja Gale", "Pyar Hua Ikrar Hua"] },
+          { id: "CANDLELIGHT", name: "Candlelight Dinner", queries: ["Raabta", "Pee Loon", "Zaalima", "Thinking Out Loud Ed Sheeran", "A Thousand Years"] },
+          { id: "VOW_RENEWAL", name: "Vow Renewal & Toast", queries: ["Kesariya", "Din Shagna Da", "Tera Ban Jaunga", "Apna Bana Le", "Shayad Love Aaj Kal"] },
+          { id: "FAMILY_TRIBUTE", name: "Family & Kids Tribute", queries: ["Gallan Goodiyaan", "Hum Saath Saath Hain", "Wah Wah Ramji", "Tera Yaar Hoon Main"] },
+          { id: "ROMANTIC_RETRO", name: "90s Romantic Gold", queries: ["Chura Liya Hai Tumne", "Bahon Ke Darmiyan", "Do Dil Mil Rahe Hain", "Chand Chhupa Badal Mein"] },
+          { id: "COUPLE_PARTY", name: "Upbeat Couple Dance", queries: ["Uff Teri Adaa", "Subhanallah", "Mast Magan", "Sugar Maroon 5", "Marry You Bruno Mars"] }
+        ]
+      },
+      {
+        id: "HOUSE_PARTY",
+        name: "House Party",
+        shortSub: "8 Living Room Sets",
+        accentHex: "#10b981",
+        accentRgb: "16, 185, 129",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["party", "dance", "vibe", "chill", "hangover", "groove", "punjabi", "bollywood", "pop", "remix"],
+        blockKeywords: ["bhajan", "aarti", "vidaai", "funeral"],
+        baseQueries: ["Abhi Toh Party Shuru Hui Hai", "Lover Diljit Dosanjh", "Levitating Dua Lipa", "Brown Munde", "Kala Chashma", "Ghungroo"],
+        subEvents: [
+          { id: "PRE_DRINKS", name: "Pre-Drinks & Arrivals", queries: ["Excuses AP Dhillon", "Pasoori", "Ilahi", "Heat Waves Glass Animals", "Matargashti"] },
+          { id: "LIVING_ROOM_JAM", name: "Living Room Dance", queries: ["Badtameez Dil", "Kala Chashma", "Ghungroo", "Kar Gayi Chull", "Bijlee Bijlee"] },
+          { id: "SING_ALONG", name: "Loud Sing-Along Anthems", queries: ["Senorita ZNMD", "Sooraj Dooba Hain", "Dil Chahta Hai", "Tum Hi Ho Bandhu", "Uptown Funk"] },
+          { id: "PUNJABI_VIBE", name: "Punjabi Pop & Bass", queries: ["Brown Munde", "Softly Karan Aujla", "Tauba Tauba", "295 Sidhu Moose Wala", "Insane AP Dhillon"] },
+          { id: "BALCONY_CHILL", name: "Balcony & Terrace Chill", queries: ["Cold Mess Prateek Kuhad", "Baarishein Anuv Jain", "Liggi Ritviz", "Safarnama", "Sunflower Post Malone"] },
+          { id: "THROWBACK_JAM", name: "2000s Bollywood Throwback", queries: ["It's The Time To Disco", "Mauja Hi Mauja", "Desi Girl", "Dus Bahane", "Crazy Kiya Re"] },
+          { id: "BEER_PONG", name: "Party Games & Hype", queries: ["DJ Waley Babu", "Saturday Saturday", "Aaj Blue Hai Paani Paani", "Chammak Challo", "Shape of You"] },
+          { id: "AFTER_HOURS", name: "3 AM Winding Down", queries: ["Kabira", "Iktara", "Agar Tum Saath Ho", "Khairiyat", "After Hours The Weeknd"] }
+        ]
+      },
+      {
+        id: "CLUB_NIGHT",
+        name: "Club Night",
+        shortSub: "8 VIP Club Sets",
+        accentHex: "#06b6d4",
+        accentRgb: "6, 182, 212",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["club", "dj", "remix", "bass", "night", "hip hop", "trap", "dance", "beat", "drop"],
+        blockKeywords: ["bhajan", "aarti", "vidaai", "lullaby"],
+        baseQueries: ["DJ Waley Babu", "Tauba Tauba", "Starboy The Weeknd", "Kala Chashma remix", "Mi Gente J Balvin", "Brown Munde"],
+        subEvents: [
+          { id: "WARMUP_LOUNGE", name: "Warm-Up VIP Lounge", queries: ["Blinding Lights The Weeknd", "Excuses AP Dhillon", "One Kiss Calvin Harris", "Peaches Justin Bieber", "Lover Diljit Dosanjh"] },
+          { id: "BOLLY_REMIX", name: "Bollywood Club Remixes", queries: ["Kala Chashma remix", "Ghungroo", "Aaj Ki Raat Stree 2", "Tamma Tamma Again", "Besharam Rang"] },
+          { id: "PUNJABI_TRAP", name: "Punjabi Trap & Hip-Hop", queries: ["Tauba Tauba Karan Aujla", "Brown Munde", "295 Sidhu Moose Wala", "Mirchi DIVINE", "Apna Time Aayega"] },
+          { id: "COMMERCIAL_POP", name: "Commercial Global Club", queries: ["Don't Start Now Dua Lipa", "Lean On Major Lazer", "Despacito", "Taki Taki DJ Snake", "24K Magic"] },
+          { id: "PEAK_HOUR", name: "1 AM Peak Hour Banger", queries: ["Subha Hone Na De", "Saturday Saturday", "Chammak Challo", "Turn Down for What", "Animals Martin Garrix"] },
+          { id: "AFRO_LATIN", name: "Afro-House & Reggaeton", queries: ["Calm Down Rema", "Mi Gente J Balvin", "Danza Kuduro", "Hips Don't Lie Shakira", "Gasolina"] },
+          { id: "HIPHOP_RNB", name: "Hip-Hop & R&B Floor", queries: ["God's Plan Drake", "Sicko Mode Travis Scott", "HUMBLE Kendrick Lamar", "In Da Club 50 Cent"] },
+          { id: "CLOSING_SET", name: "Club Closing Anthem", queries: ["Don't You Worry Child", "Wake Me Up Avicii", "Titanium David Guetta", "Sooraj Dooba Hain"] }
+        ]
+      },
+      {
+        id: "RAVE_EDM",
+        name: "Rave & EDM",
+        shortSub: "8 Festival Drops",
+        accentHex: "#8b5cf6",
+        accentRgb: "139, 92, 246",
+        defaultFx: "FILTER_SWEEP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["edm", "house", "techno", "trance", "drop", "bass", "rave", "electronic", "festival", "synth"],
+        blockKeywords: ["bhajan", "aarti", "ghazal", "vidaai", "sad"],
+        baseQueries: ["Martin Garrix Animals", "Avicii Levels", "David Guetta Titanium", "Swedish House Mafia Don't You Worry Child", "Fisher Losing It", "Calvin Harris Summer"],
+        subEvents: [
+          { id: "BIG_ROOM", name: "Big Room Festival Drops", queries: ["Martin Garrix Animals", "Dimitri Vegas Tremor", "Hardwell Spaceman", "David Guetta Titanium", "Showtek Booyah"] },
+          { id: "PROGRESSIVE_HOUSE", name: "Progressive Euphoria", queries: ["Avicii Levels", "Wake Me Up Avicii", "Don't You Worry Child", "Alesso Heroes", "Zedd Clarity"] },
+          { id: "TECH_HOUSE", name: "Underground Tech House", queries: ["Fisher Losing It", "Dom Dolla San Frandisco", "John Summit Where You Are", "Peggy Gou Nanana"] },
+          { id: "PSYTRANCE", name: "Goa Psytrance & Acid", queries: ["Vini Vici Great Spirit", "Astrix Deep Jungle Walk", "Infected Mushroom Becoming Insane", "Mandragora Sem Chao"] },
+          { id: "MELODIC_TECHNO", name: "Afterlife Melodic Techno", queries: ["Anyma Consciousness", "Tale Of Us", "ARTBAT Return to Oz", "Rufus Du Sol Innerbloom"] },
+          { id: "DESI_BASS_EDM", name: "Desi Bass & Nucleya", queries: ["Nucleya Bass Rani", "Nucleya Laung Gawacha", "Ritviz Udd Gaye", "KSHMR Bombay Dreams"] },
+          { id: "FUTURE_BASS", name: "Future Bass & Trap", queries: ["Marshmello Alone", "The Chainsmokers Closer", "Illenium Good Things Fall Apart", "DJ Snake Middle"] },
+          { id: "SUNRISE_SET", name: "Sunrise Rave Finale", queries: ["Avicii Seek Bromance", "Eric Prydz Opus", "Calvin Harris Feel So Close", "Porter Robinson Language"] }
+        ]
+      },
+      {
+        id: "COLLEGE_FEST",
+        name: "College Fest",
+        shortSub: "8 Campus Sets",
+        accentHex: "#eab308",
+        accentRgb: "234, 179, 8",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["college", "fest", "youth", "rock", "campus", "masti", "yaar", "anthem", "dance", "crowd"],
+        blockKeywords: ["vidaai", "bhajan", "lullaby"],
+        baseQueries: ["Badtameez Dil", "Masti Ki Paathshala", "Sadda Haq", "Believer Imagine Dragons", "Apna Time Aayega", "Kala Chashma"],
+        subEvents: [
+          { id: "FEST_OPENING", name: "Fest Inauguration Hype", queries: ["Roobaroo Rang De Basanti", "Masti Ki Paathshala", "Brothers Anthem", "Zinda Bhaag Milkha", "Chak De India"] },
+          { id: "PRO_NITE", name: "Pro-Nite Concert Crowd", queries: ["Sadda Haq Rockstar", "Nadaan Parindey", "Dil Chahta Hai", "Senorita ZNMD", "Koi Kahe Kehta Rahe"] },
+          { id: "FLASH_MOB", name: "Campus Flash Mob", queries: ["Gallan Goodiyaan", "Badtameez Dil", "Kala Chashma", "Zingaat", "Naatu Naatu"] },
+          { id: "HIPHOP_CYPHER", name: "Rap & Street Cypher", queries: ["Apna Time Aayega", "Sher Aaya Sher", "Mirchi DIVINE", "Kohinoor DIVINE", "295 Sidhu Moose Wala"] },
+          { id: "FASHION_WALK", name: "Fashion Show Ramp Walk", queries: ["Starboy The Weeknd", "Levitating Dua Lipa", "Tamma Tamma Again", "Uptown Funk", "Ghungroo"] },
+          { id: "BATTLE_BANDS", name: "Battle of Bands & Rock", queries: ["Believer Imagine Dragons", "Thunder Imagine Dragons", "Numb Linkin Park", "Smells Like Teen Spirit", "Sinbad The Sailor"] },
+          { id: "FRESHERS_NIGHT", name: "Freshers Welcome Night", queries: ["Aaj Ki Party", "Kar Gayi Chull", "Saturday Saturday", "Abhi Toh Party Shuru Hui Hai"] },
+          { id: "HOSTEL_JAM", name: "Hostel Guitar & Bonfire", queries: ["Give Me Some Sunshine", "Papa Kehte Hain", "Yaaron KK", "Purani Jeans", "Kabira"] }
+        ]
+      },
+      {
+        id: "FESTIVALS",
+        name: "Indian Festivals",
+        shortSub: "8 Utsav Specials",
+        accentHex: "#f97316",
+        accentRgb: "249, 115, 22",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["holi", "diwali", "garba", "navratri", "ganpati", "bappa", "rang", "dhol", "utsav", "pichkari"],
+        blockKeywords: ["bewafa", "breakup", "judai", "sad"],
+        baseQueries: ["Balam Pichkari", "Chogada", "Deva Shree Ganesha", "Gallan Goodiyaan", "Kamariya", "Nagada Sang Dhol"],
+        subEvents: [
+          { id: "HOLI_BASH", name: "Holi Rang Barse Bash", queries: ["Balam Pichkari", "Rang Barse", "Do Me A Favour Lets Play Holi", "Badri Ki Dulhania", "Jai Jai Shivshankar"] },
+          { id: "NAVRATRI_GARBA", name: "Navratri Garba & Dandiya", queries: ["Chogada", "Kamariya", "Dholida", "Nagada Sang Dhol", "Udi Udi Jaye", "Sanedo"] },
+          { id: "DIWALI_NIGHT", name: "Diwali Lights & Taash Party", queries: ["Gallan Goodiyaan", "Bole Chudiyan", "London Thumakda", "Prem Ratan Dhan Payo", "Subha Hone Na De"] },
+          { id: "GANESH_VISARJAN", name: "Ganesh Chaturthi & Visarjan", queries: ["Deva Shree Ganesha", "Mourya Re", "Sadda Dil Vi Tu", "Malhari", "Zingaat"] },
+          { id: "LOHRI_BAISAKHI", name: "Lohri & Baisakhi Bhangra", queries: ["Bolo Ta Ra Ra", "Gur Naalo Ishq Mitha", "Sauda Khara Khara", "Laung Laachi", "Patiala Peg"] },
+          { id: "NEW_YEAR_EVE", name: "New Year's Eve Countdown", queries: ["Abhi Toh Party Shuru Hui Hai", "Aaj Ki Party", "24K Magic", "Don't You Worry Child", "Kala Chashma"] },
+          { id: "EID_MUBARAK", name: "Eid Celebration & Qawwali", queries: ["Aaj Ki Party Salman Khan", "Bhar Do Jholi Meri", "Kun Faya Kun", "Wallah Re Wallah", "Afreen Afreen"] },
+          { id: "DURGA_PUJA", name: "Durga Puja Dhunuchi", queries: ["Dhak Baja Kashor Baja", "Dola Re Dola", "Pinga Bajirao Mastani", "Ghoomar"] }
+        ]
+      },
+      {
+        id: "LONG_DRIVE",
+        name: "Long Drive",
+        shortSub: "8 Highway Cruising",
+        accentHex: "#3b82f6",
+        accentRgb: "59, 130, 246",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["safar", "ilahi", "highway", "drive", "raahi", "parinday", "dil chahta", "patakha", "cruising", "road"],
+        blockKeywords: ["bhajan", "aarti", "vidaai"],
+        baseQueries: ["Ilahi Yeh Jawaani Hai Deewani", "Safarnama Tamasha", "Khaabon Ke Parinday", "Dil Chahta Hai", "Patakha Guddi", "Blinding Lights"],
+        subEvents: [
+          { id: "HIGHWAY_CRUISE", name: "Open Highway Cruise", queries: ["Ilahi Yeh Jawaani Hai Deewani", "Safarnama", "Dil Chahta Hai", "Khaabon Ke Parinday", "Zindagi Ek Safar"] },
+          { id: "MONSOON_DRIVE", name: "Rainy Windshield Drive", queries: ["Pani Da Rang", "Rimjhim Gire Sawan", "Barso Re", "Baarish Yaariyan", "Tip Tip Barsa"] },
+          { id: "MIDNIGHT_EXPRESS", name: "Midnight Express Neon", queries: ["Blinding Lights The Weeknd", "Starboy The Weeknd", "Excuses AP Dhillon", "Midnight City M83", "Lover Diljit Dosanjh"] },
+          { id: "MOUNTAIN_GHAT", name: "Hills & Mountain Road", queries: ["Patakha Guddi Highway", "Phir Se Ud Chala", "Roobaroo", "Kun Faya Kun", "Hairat Anjaana Anjaani"] },
+          { id: "SUNSET_COASTAL", name: "Sunset Coastal Drive", queries: ["Senorita ZNMD", "Sooraj Dooba Hain", "Matargashti", "Sunflower Post Malone", "Yellow Coldplay"] },
+          { id: "PUNJABI_GEDI", name: "Punjabi Gedi Route", queries: ["Brown Munde", "Softly Karan Aujla", "3 Peg Sharry Mann", "High Rated Gabru", "Proper Patola"] },
+          { id: "RETRO_ROADTRIP", name: "90s Roadtrip Classics", queries: ["Tanha Dil Shaan", "O Humdum Suniyo Re", "Hum Jo Chalne Lage", "Pehla Nasha"] },
+          { id: "SOLO_CRUISE", name: "Solo Therapy Drive", queries: ["Kabira", "Kinare Queen", "Love You Zindagi", "Iktara", "Heat Waves"] }
+        ]
+      },
+      {
+        id: "LATE_NIGHT_CHILL",
+        name: "Late Night Chill",
+        shortSub: "8 Lo-Fi & Soul Sets",
+        accentHex: "#6366f1",
+        accentRgb: "99, 102, 241",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["lofi", "chill", "night", "moon", "khairiyat", "raabta", "shayad", "iktara", "acoustic", "calm"],
+        blockKeywords: ["bhangra", "dhol", "baraat", "hardstyle", "item"],
+        baseQueries: ["Shayad Love Aaj Kal", "Iktara Wake Up Sid", "Kesariya", "Apna Bana Le", "Heat Waves Glass Animals", "Raabta"],
+        subEvents: [
+          { id: "BOLLY_LOFI", name: "Bollywood Lo-Fi & Slowed", queries: ["Kesariya lofi", "Tum Hi Ho lofi", "Agar Tum Saath Ho", "Khairiyat", "Tujhe Kitna Chahne Lage"] },
+          { id: "INDIE_NIGHT", name: "Indian Indie Midnight", queries: ["Baarishein Anuv Jain", "Cold Mess Prateek Kuhad", "Alag Aasmaan Anuv Jain", "Kasoor Prateek Kuhad", "Liggi Ritviz"] },
+          { id: "STARGAZING", name: "Terrace Stargazing", queries: ["Iktara Wake Up Sid", "Raabta", "Apna Bana Le", "Hawayein", "Yellow Coldplay"] },
+          { id: "DEEP_FOCUS", name: "Late Night Study & Code", queries: ["Lofi hip hop beats", "Weightless Marconi Union", "Sunflower Post Malone", "After Hours The Weeknd"] },
+          { id: "VELVET_SOUL", name: "Velvet Soul & R&B", queries: ["Pasoori Coke Studio", "Afreen Afreen", "Enna Sona", "Shayad Love Aaj Kal", "Die For You The Weeknd"] },
+          { id: "RAIN_WINDOW", name: "Rain & Windowpane", queries: ["Pani Da Rang", "Saibo Shor In The City", "Kabhi Jo Baadal Barse", "Let Her Go Passenger"] },
+          { id: "UNPLUGGED_NIGHT", name: "Acoustic Unplugged", queries: ["Kabira", "Tera Yaar Hoon Main", "Pee Loon", "Photograph Ed Sheeran"] },
+          { id: "SLEEP_DRIFT", name: "2 AM Peaceful Drift", queries: ["Kun Faya Kun", "Namo Namo", "Aayat Bajirao Mastani", "Fix You Coldplay"] }
+        ]
+      },
+      {
+        id: "GYM_WORKOUT",
+        name: "Gym & Workout",
+        shortSub: "8 Beast Mode Sets",
+        accentHex: "#ef4444",
+        accentRgb: "239, 68, 68",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["beast", "power", "workout", "gym", "brothers", "sultan", "dangal", "apna time", "till i collapse", "believer"],
+        blockKeywords: ["lofi", "sleep", "lullaby", "vidaai", "sad", "bewafa"],
+        baseQueries: ["Brothers Anthem", "Zinda Bhaag Milkha", "Apna Time Aayega", "Till I Collapse Eminem", "Believer Imagine Dragons", "295 Sidhu Moose Wala"],
+        subEvents: [
+          { id: "HEAVY_LIFT", name: "Heavy Deadlift & PR", queries: ["Brothers Anthem", "Sultan Title Track", "Dangal Title Track", "Till I Collapse Eminem", "Stronger Kanye West"] },
+          { id: "CARDIO_HIIT", name: "Cardio & HIIT Sprint", queries: ["Zinda Bhaag Milkha", "Malhari", "Khalibali", "Eye of the Tiger", "Levels Avicii"] },
+          { id: "DESI_HIPHOP_GYM", name: "Desi Hip-Hop Pump", queries: ["Apna Time Aayega", "Sher Aaya Sher", "Kohinoor DIVINE", "295 Sidhu Moose Wala", "Karan Aujla Winning Speech"] },
+          { id: "BOXING_MMA", name: "Boxing & MMA Conditioning", queries: ["Kar Har Maidaan Fateh", "Get Ready To Fight Baaghi", "Lose Yourself Eminem", "Remember The Name Fort Minor"] },
+          { id: "PHONK_BEAST", name: "Phonk & Hard Bass", queries: ["Brazilian Phonk", "Kordhell Murder In My Mind", "DVRST Close Eyes", "Martin Garrix Animals"] },
+          { id: "CROSSFIT", name: "CrossFit & Metcon", queries: ["Believer Imagine Dragons", "Thunder Imagine Dragons", "Titanium David Guetta", "Chak De India"] },
+          { id: "MORNING_RUN", name: "5 AM Morning Run", queries: ["Roobaroo", "Lakshya Title Track", "Aashayein", "Hall of Fame The Script"] },
+          { id: "COOLDOWN_STRETCH", name: "Post-Workout Cooldown", queries: ["Love You Zindagi", "Ilahi", "Sunflower Post Malone", "Heat Waves"] }
+        ]
+      },
+      {
+        id: "SUFI_QAWWALI",
+        name: "Sufi & Qawwali",
+        shortSub: "8 Mehfil Sets",
+        accentHex: "#d97706",
+        accentRgb: "217, 119, 6",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["sufi", "qawwali", "kun faya", "khwaja", "afreen", "maula", "piya", "noor", "ishq", "nusrat", "rahat"],
+        blockKeywords: ["item", "hardstyle", "dubstep", "party", "dj waley"],
+        baseQueries: ["Kun Faya Kun", "Afreen Afreen", "Khwaja Mere Khwaja", "Bhar Do Jholi Meri", "Tere Bin Rahat Fateh Ali Khan", "O Re Piya"],
+        subEvents: [
+          { id: "SUFI_MEHFIL", name: "Royal Sufi Mehfil", queries: ["Kun Faya Kun Rockstar", "Khwaja Mere Khwaja", "Arziyan Delhi 6", "Piya Haji Ali", "Sajdaa My Name Is Khan"] },
+          { id: "NUSRAT_RAHAT", name: "Nusrat & Rahat Classics", queries: ["Afreen Afreen Rahat Fateh Ali Khan", "Mere Rashke Qamar", "Tere Bin", "Tumhe Dillagi", "Sanu Ek Pal Chain"] },
+          { id: "HIGH_ENERGY_QAWWALI", name: "Clapping Qawwali Night", queries: ["Bhar Do Jholi Meri", "Tajdar-E-Haram Atif Aslam", "Parda Hai Parda", "Tumse Milke Dil Ka", "Halka Halka Suroor"] },
+          { id: "COKE_STUDIO_SUFI", name: "Coke Studio Sufi Soul", queries: ["Pasoori", "Chaap Tilak Coke Studio", "Tu Kuja Man Kuja", "Chaudhary", "Madari"] },
+          { id: "KAILASH_KHER", name: "Kailash Kher Mystical", queries: ["Teri Deewani", "Saiyyan Kailash Kher", "Allah Ke Bande", "Ya Rabba"] },
+          { id: "ROMANTIC_SUFI", name: "Romantic Sufi Ballads", queries: ["O Re Piya", "Maula Mere Maula", "Bol Na Halke Halke", "Jashn-E-Bahaara", "Aayat"] },
+          { id: "PUNJABI_SUFI", name: "Punjabi Sufi Kalam", queries: ["Jugni Coke Studio", "Challa Jab Tak Hai Jaan", "Naina Thag Lenge", "Bulleya Ae Dil Hai Mushkil"] },
+          { id: "MIDNIGHT_DERVISH", name: "Midnight Spiritual Trance", queries: ["Nadaan Parindey", "Phir Se Ud Chala", "Bulla Ki Jaana", "Man Kunto Maula"] }
+        ]
+      },
+      {
+        id: "CAFE_ACOUSTIC",
+        name: "Cafe Acoustic",
+        shortSub: "8 Unplugged Sets",
+        accentHex: "#84cc16",
+        accentRgb: "132, 204, 22",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["unplugged", "acoustic", "cafe", "guitar", "indie", "masakali", "pani da", "qaafirana", "anuv", "prateek"],
+        blockKeywords: ["hardstyle", "dubstep", "item", "dhol", "baraat"],
+        baseQueries: ["Pani Da Rang", "Masakali", "Qaafirana", "Baarishein Anuv Jain", "Cold Mess Prateek Kuhad", "Photograph Ed Sheeran"],
+        subEvents: [
+          { id: "SUNDAY_BRUNCH", name: "Sunday Morning Brunch", queries: ["Masakali Delhi 6", "Uff Teri Adaa", "Love You Zindagi", "Senorita", "Sunday Morning Maroon 5"] },
+          { id: "INDIE_UNPLUGGED", name: "Indian Indie & Unplugged", queries: ["Anuv Jain Baarishein", "Prateek Kuhad Cold Mess", "Ritviz Liggi", "When Chai Met Toast", "Jasleen Royal Din Shagna Da"] },
+          { id: "RAINY_CHAI", name: "Rainy Evening Chai", queries: ["Pani Da Rang", "Rimjhim Gire Sawan", "Baarish", "Sham Aisha", "Kabhi Jo Baadal Barse"] },
+          { id: "COFFEE_BOOKS", name: "Coffee & Books", queries: ["Qaafirana", "Saibo", "Tera Yaar Hoon Main", "Photograph Ed Sheeran", "Banana Pancakes Jack Johnson"] },
+          { id: "ROOFTOP_SUNSET", name: "Rooftop Sunset", queries: ["Raabta", "Pee Loon", "Tum Ho Rockstar", "Hawayein", "Yellow Coldplay"] },
+          { id: "DATE_CORNER", name: "Cozy Date Corner", queries: ["Shayad Love Aaj Kal", "Apna Bana Le", "Enna Sona", "Perfect Ed Sheeran", "Just The Way You Are"] },
+          { id: "SOFT_POP", name: "Soft Acoustic Pop", queries: ["Shape of You Ed Sheeran", "Let Her Go Passenger", "Say You Won't Let Go", "Counting Stars OneRepublic"] },
+          { id: "OPEN_MIC", name: "Open Mic Classics", queries: ["Arijit Singh unplugged", "Give Me Some Sunshine", "Kabira", "Tujhe Kitna Chahne Lage"] }
+        ]
+      },
+      {
+        id: "DEVOTIONAL_BHAKTI",
+        name: "Devotional & Bhakti",
+        shortSub: "8 Bhakti Sets",
+        accentHex: "#fb923c",
+        accentRgb: "251, 146, 60",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["shri", "shree", "ram", "krishna", "shiv", "shambhu", "hanuman", "ganesha", "ganpati", "mata", "aarti", "bhajan", "namo", "chalisa"],
+        blockKeywords: ["party", "club", "remix", "alcohol", "peg", "hookah", "bewafa", "item"],
+        baseQueries: ["Deva Shree Ganesha", "Namo Namo Kedarnath", "Shri Krishna Govind Hare Murari", "Ram Siya Ram", "Hanuman Chalisa", "Har Har Shambhu"],
+        subEvents: [
+          { id: "MORNING_AARTI", name: "Morning Aarti & Bhajan", queries: ["Om Jai Jagdish Hare", "Sukhkarta Dukhharta", "Achyutam Keshavam", "Gayatri Mantra", "Subah Subah Le Shiv Ka Naam"] },
+          { id: "MAHADEV_SHIV", name: "Shiv Tandav & Mahadev", queries: ["Namo Namo Kedarnath", "Shiv Tandav Stotram", "Har Har Shambhu", "Kaun Hai Voh Baahubali", "Bolo Har Har Har"] },
+          { id: "KRISHNA_BHAKTI", name: "Krishna & Radha Bhajans", queries: ["Shri Krishna Govind Hare Murari", "Radha Krishna", "Govind Bolo Hari Gopal Bolo", "Woh Kisna Hai", "Bada Natkhat Hai Re Krishna Kanhaiya"] },
+          { id: "HANUMAN_RAM", name: "Hanuman & Ram Bhakti", queries: ["Ram Siya Ram", "Shri Hanuman Chalisa", "Mere Ghar Ram Aaye Hain", "Keejo Kesari Ke Laal", "Mangal Bhavan Amangal Hari"] },
+          { id: "MATA_RANI", name: "Mata Rani & Durga", queries: ["Tune Mujhe Bulaya Sherawaliye", "Chalo Bulawa Aaya Hai", "Ambe Tu Hai Jagdambe Kali", "Namo Namo Durge Sukh Karni"] },
+          { id: "GANPATI_BAPPA", name: "Ganpati Bappa Aarti", queries: ["Deva Shree Ganesha", "Shendur Laal Chadhayo", "Vakratunda Mahakaya", "Gajanana", "Mourya Re"] },
+          { id: "SAI_GURU", name: "Sai Baba & Guru Bhajans", queries: ["Shirdi Wale Sai Baba", "Mere Ghar Ke Aage Sai Nath", "Om Sai Namo Namah", "Guru Brahma Guru Vishnu"] },
+          { id: "SANDHYA_AARTI", name: "Evening Sandhya Aarti", queries: ["Om Jai Lakshmi Mata", "Hanuman Ashtak", "Karpur Gauram Karunavtaram", "Shanti Mantra"] }
+        ]
+      },
+      {
+        id: "HEARTBREAK_SAD",
+        name: "Heartbreak & Sad",
+        shortSub: "8 Emotional Sets",
+        accentHex: "#64748b",
+        accentRgb: "100, 116, 139",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["channa", "agar tum", "kabira", "bekhayali", "khairiyat", "hamari", "tadap", "judai", "dard", "bewafa", "phir bhi", "dil"],
+        blockKeywords: ["bhangra", "baraat", "party", "dj waley", "zinda", "dance", "garba"],
+        baseQueries: ["Channa Mereya", "Agar Tum Saath Ho", "Bekhayali", "Tujhe Kitna Chahne Lage", "Hamari Adhuri Kahani", "Khairiyat"],
+        subEvents: [
+          { id: "ARIJIT_SAD", name: "Arijit Soulful Sad", queries: ["Channa Mereya", "Agar Tum Saath Ho", "Tujhe Kitna Chahne Lage", "Khairiyat", "Phir Bhi Tumko Chaahunga", "Ae Dil Hai Mushkil"] },
+          { id: "RETRO_DARD", name: "90s Dard-e-Dil", queries: ["Tadap Tadap Ke", "Ab Tere Bin", "Sach Keh Raha Hai", "Dil De Diya Hai", "Acha Sila Diya"] },
+          { id: "RAINY_HEARTBREAK", name: "Rainy Heartbreak", queries: ["Baarish Yaariyan", "Sun Raha Hai Na Tu", "Bhula Dena Aashiqui 2", "Tum Hi Ho", "Galliyan Ek Villain"] },
+          { id: "ONE_SIDED", name: "One-Sided Love", queries: ["Ek Tarfa Darshan Raval", "Pachtaoge Arijit Singh", "Kaise Hua Kabir Singh", "Thodi Jagah", "Bekhayali"] },
+          { id: "GHAZAL_DARD", name: "Ghazal & Shayari Dard", queries: ["Chitthi Na Koi Sandesh", "Hoshwalon Ko Khabar Kya", "Tum Itna Jo Muskura Rahe Ho", "Koi Fariyaad Jagjit Singh"] },
+          { id: "LATE_YAADEIN", name: "Late Night Yaadein", queries: ["Hamari Adhuri Kahani", "Hamdard Ek Villain", "Main Dhoondne Ko Zamaane Mein", "Phir Le Aya Dil"] },
+          { id: "UNPLUGGED_EMOTIONAL", name: "Unplugged Emotional", queries: ["Kabira", "Tera Yaar Hoon Main", "Judaai Badlapur", "Roke Na Ruke Naina"] },
+          { id: "MOVING_ON", name: "Moving On Anthem", queries: ["Love You Zindagi", "Breakup Song Ae Dil Hai Mushkil", "Someone Like You Adele", "Fix You Coldplay"] }
+        ]
+      },
+      {
+        id: "POOL_BEACH",
+        name: "Pool & Beach Party",
+        shortSub: "8 Tropical Sets",
+        accentHex: "#14b8a6",
+        accentRgb: "20, 184, 166",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["sunny", "beach", "paani", "blue", "summer", "goa", "tropical", "dance", "party", "latin"],
+        blockKeywords: ["bhajan", "aarti", "vidaai", "sad", "bewafa"],
+        baseQueries: ["Aaj Blue Hai Paani Paani", "Ghungroo War", "Senorita", "Lover Diljit Dosanjh", "Calvin Harris Summer", "Despacito"],
+        subEvents: [
+          { id: "POOLSIDE_HITS", name: "Poolside Splash Hits", queries: ["Aaj Blue Hai Paani Paani", "Ghungroo War", "Makhna Drive", "Swag Se Swagat", "Kala Chashma"] },
+          { id: "GOA_BEACH", name: "Goa Beach Shack", queries: ["Senorita ZNMD", "Sooraj Dooba Hain", "Dil Chahta Hai", "Matargashti", "Uff Teri Adaa"] },
+          { id: "FOAM_RAIN", name: "Foam & Rain Dance", queries: ["Tip Tip Barsa", "Balam Pichkari", "Abhi Toh Party Shuru Hui Hai", "Saturday Saturday", "Aaj Ki Party"] },
+          { id: "TROPICAL_HOUSE", name: "Tropical House & Summer", queries: ["Kygo Firestone", "Calvin Harris Summer", "Robin Schulz Sugar", "Clean Bandit Rather Be", "Lean On Major Lazer"] },
+          { id: "SUNDOWNER", name: "Sunset Sundowner", queries: ["Lover Diljit Dosanjh", "Excuses AP Dhillon", "Pasoori", "Cheap Thrills Sia", "Heat Waves Glass Animals"] },
+          { id: "TIKI_LOUNGE", name: "Tiki Bar Chill", queries: ["Shape of You", "Watermelon Sugar Harry Styles", "Sunflower Post Malone", "Island In The Sun"] },
+          { id: "LATIN_REGGAETON", name: "Latin & Reggaeton", queries: ["Despacito Luis Fonsi", "Mi Gente J Balvin", "Taki Taki DJ Snake", "Bailando Enrique Iglesias", "Hips Don't Lie Shakira"] },
+          { id: "YACHT_CRUISE", name: "Yacht & Cruise", queries: ["Gallan Goodiyaan", "Badtameez Dil", "Uptown Funk", "Levitating Dua Lipa", "Blinding Lights"] }
+        ]
+      },
+      {
+        id: "CORPORATE",
+        name: "Corporate Event",
+        shortSub: "7 Office Sets",
+        accentHex: "#0ea5e9",
+        accentRgb: "14, 165, 233",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["celebration", "party", "success", "walk", "instrumental", "dance", "uplifting", "anthem"],
+        blockKeywords: ["bewafa", "breakup", "judai", "item", "peg", "alcohol", "sad"],
+        baseQueries: ["Uptown Funk Bruno Mars", "Gallan Goodiyaan", "Sooraj Dooba Hain", "Ilahi", "Senorita ZNMD", "Unstoppable Sia"],
+        subEvents: [
+          { id: "CORP_WELCOME", name: "Welcome & Networking", queries: ["Uff Teri Adaa", "Love You Zindagi", "Sunday Morning Maroon 5", "Masakali", "Ilahi"] },
+          { id: "AWARD_WALKUP", name: "Award Night Walk-Up", queries: ["Unstoppable Sia", "Hall of Fame The Script", "Swag Se Swagat", "Brothers Anthem", "Chak De India"] },
+          { id: "PRODUCT_LAUNCH", name: "Product Launch Reveal", queries: ["Titanium David Guetta", "Believer Imagine Dragons", "Starboy The Weeknd", "Levels Avicii"] },
+          { id: "ANNUAL_DAY", name: "Annual Day Dance", queries: ["Gallan Goodiyaan", "Kala Chashma", "Badtameez Dil", "Ghungroo", "London Thumakda"] },
+          { id: "TEAM_OFFSITE", name: "Team Outing & Offsite", queries: ["Senorita ZNMD", "Sooraj Dooba Hain", "Dil Chahta Hai", "Matargashti", "Khaabon Ke Parinday"] },
+          { id: "GALA_DINNER", name: "Gala Dinner Lounge", queries: ["Shape of You Ed Sheeran", "Counting Stars", "Raabta", "Pee Loon", "Levitating Dua Lipa"] },
+          { id: "STARTUP_TOAST", name: "Startup Milestone Toast", queries: ["Celebration Kool and the Gang", "24K Magic", "Apna Time Aayega", "Kar Har Maidaan Fateh"] }
+        ]
+      },
+      {
+        id: "FAREWELL_REUNION",
+        name: "Farewell & Reunion",
+        shortSub: "7 Memory Sets",
+        accentHex: "#a855f7",
+        accentRgb: "168, 85, 247",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["yaaron", "yaar", "dost", "sunshine", "kabira", "woh din", "purani", "reunion", "memories"],
+        blockKeywords: ["item", "hardstyle", "dubstep", "bhajan"],
+        baseQueries: ["Yaaron KK", "Give Me Some Sunshine", "Tera Yaar Hoon Main", "Woh Din Chhichhore", "Atrangi Yaari", "Kabira"],
+        subEvents: [
+          { id: "SCHOOL_FAREWELL", name: "School Farewell Tribute", queries: ["Yaaron KK", "Give Me Some Sunshine", "Papa Kehte Hain", "Purani Jeans Ali Haider", "Masti Ki Paathshala"] },
+          { id: "COLLEGE_SENDOFF", name: "College Batch Send-Off", queries: ["Woh Din Chhichhore", "Tera Yaar Hoon Main", "Atrangi Yaari", "Kabira", "Roobaroo Rang De Basanti"] },
+          { id: "OFFICE_FAREWELL", name: "Colleague Office Farewell", queries: ["Dil Chahta Hai", "Ilahi", "Safarnama", "Love You Zindagi", "See You Again Wiz Khalifa"] },
+          { id: "ALUMNI_REUNION", name: "10-Year Alumni Reunion", queries: ["Purani Jeans", "Koi Kahe Kehta Rahe", "Senorita ZNMD", "Sooraj Dooba Hain", "Gallan Goodiyaan"] },
+          { id: "SLIDESHOW_BG", name: "Memory Slideshow Music", queries: ["Kinare Queen", "Iktara", "Photograph Ed Sheeran", "Aashayein", "Zindagi Ek Safar"] },
+          { id: "CLOSING_HUG", name: "Group Hug & Closing", queries: ["Yaaron Dosti Badi Hi Haseen Hai", "Pal KK", "Hum Rahein Ya Rahein Kal", "Kabira Encore"] },
+          { id: "REUNION_DANCE", name: "Reunion Dance Floor", queries: ["Badtameez Dil", "Mauja Hi Mauja", "It's The Time To Disco", "Kala Chashma"] }
+        ]
+      },
+      {
+        id: "BABY_SHOWER",
+        name: "Baby Shower & Naming",
+        shortSub: "7 Family Sets",
+        accentHex: "#f472b6",
+        accentRgb: "244, 114, 182",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["nanha", "chanda", "baby", "ladla", "khushi", "shagna", "family", "pyara", "bachpan"],
+        blockKeywords: ["bewafa", "breakup", "judai", "item", "hardstyle", "sad"],
+        baseQueries: ["Chanda Chamke", "Navrai Majhi", "Gallan Goodiyaan", "Bum Bum Bole", "Lakdi Ki Kathi", "Din Shagna Da"],
+        subEvents: [
+          { id: "GODH_BHARAI", name: "Godh Bharai Ceremony", queries: ["Navrai Majhi", "Din Shagna Da", "Wah Wah Ramji", "Prem Ratan Dhan Payo", "Aaj Sajeya"] },
+          { id: "NAAMKARAN", name: "Naamkaran / Naming", queries: ["Chanda Chamke", "Nanha Munna Rahi Hoon", "Chhoti Si Asha", "Tu Kitni Achhi Hai", "Mera Joota Hai Japani"] },
+          { id: "WELCOME_BABY", name: "Welcome Baby Home", queries: ["Gallan Goodiyaan", "London Thumakda", "Cutiepie", "Sweetheart Kedarnath", "Bole Chudiyan"] },
+          { id: "MUNDAN_SANSKAR", name: "Mundan Sanskar", queries: ["Deva Shree Ganesha", "Sukhkarta Dukhharta", "Chota Bheem", "All Izz Well", "Zoobi Doobi"] },
+          { id: "MOMS_DANCE", name: "Moms-to-Be & Ladies Dance", queries: ["Nachde Ne Saare", "Morni Banke", "Mehndi Laga Ke Rakhna", "Genda Phool", "Banno"] },
+          { id: "LULLABY_BLESS", name: "Lullaby & Cradle Blessings", queries: ["Chanda Hai Tu Mera Suraj Hai", "Lalla Lalla Lori", "Yashomati Maiya Se", "Tujh Mein Rab Dikhta Hai"] },
+          { id: "FAMILY_FEAST", name: "Family Feast & Photos", queries: ["Hum Saath Saath Hain", "Love You Zindagi", "Masakali", "Uff Teri Adaa"] }
+        ]
+      },
+      {
+        id: "RETRO_GOLD",
+        name: "90s & Retro Gold",
+        shortSub: "7 Classic Sets",
+        accentHex: "#eab308",
+        accentRgb: "234, 179, 8",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["kumar sanu", "udit narayan", "alka yagnik", "kishore", "rafi", "lata", "90s", "retro", "pehla", "chand"],
+        blockKeywords: ["dubstep", "phonk", "hardstyle", "trap"],
+        baseQueries: ["Pehla Nasha", "Tujhe Dekha Toh", "Chura Liya Hai Tumne", "Mere Sapno Ki Rani", "Tip Tip Barsa", "Ek Ladki Ko Dekha"],
+        subEvents: [
+          { id: "KUMAR_UDIT_90S", name: "90s Kumar Sanu & Udit", queries: ["Tujhe Dekha Toh", "Pehla Nasha", "Mera Dil Bhi Kitna Pagal Hai", "Chura Ke Dil Mera", "Baazigar O Baazigar"] },
+          { id: "ALKA_KAVITA", name: "Alka & Kavita Melodies", queries: ["Ek Do Teen", "Tip Tip Barsa Paani", "Aaye Ho Meri Zindagi Mein", "Tu Cheez Badi Hai Mast", "Choli Ke Peeche"] },
+          { id: "KISHORE_RAFI", name: "Kishore & Rafi Evergreen", queries: ["Mere Sapno Ki Rani", "Pal Pal Dil Ke Paas", "Gulabi Aankhen", "Likhe Jo Khat Tujhe", "O Mere Dil Ke Chain"] },
+          { id: "RD_BURMAN", name: "RD Burman Retro Groove", queries: ["Chura Liya Hai Tumne", "Mehbooba Mehbooba", "Bachna Ae Haseeno", "Dum Maro Dum", "Yeh Shaam Mastani"] },
+          { id: "DISCO_80S", name: "80s Mithun & Bappi Disco", queries: ["I Am A Disco Dancer", "Jimmy Jimmy Jimmy Aaja", "Tamma Tamma Loge", "Jumma Chumma De De"] },
+          { id: "EMRAAN_2000S", name: "2000s Emraan & KK Hits", queries: ["Zara Sa Jannat", "Tu Hi Meri Shab Hai", "Kya Mujhe Pyaar Hai", "Bheegey Hont Tere", "Pee Loon"] },
+          { id: "CLASSIC_GHAZAL", name: "Old Classic Ghazals", queries: ["Lag Ja Gale", "Kabhi Kabhie Mere Dil Mein", "Hothon Se Chhu Lo Tum", "Chaudhvin Ka Chand"] }
+        ]
+      },
+      {
+        id: "DESI_BHANGRA",
+        name: "Desi Bhangra & Folk",
+        shortSub: "7 Folk Sets",
+        accentHex: "#22c55e",
+        accentRgb: "34, 197, 94",
+        defaultFx: "BASS_SWAP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["bhangra", "dhol", "ghoomar", "punjabi", "rajasthani", "haryanvi", "zingaat", "garba", "folk", "desi"],
+        blockKeywords: ["sad", "bewafa", "judai", "lofi", "sleep"],
+        baseQueries: ["Bolo Ta Ra Ra Daler Mehndi", "Sauda Khara Khara", "Ghoomar", "Zingaat", "52 Gaj Ka Daman", "Gur Naalo Ishq Mitha"],
+        subEvents: [
+          { id: "PURE_DHOL", name: "Pure Dhol Bhangra", queries: ["Bolo Ta Ra Ra Daler Mehndi", "Tunak Tunak Tun", "Gur Naalo Ishq Mitha", "Sauda Khara Khara", "Mundian To Bach Ke"] },
+          { id: "PUNJABI_TAPPE", name: "Punjabi Wedding Tappe", queries: ["Laung Laachi", "Patiala Peg Diljit", "3 Peg Sharry Mann", "High Rated Gabru", "Morni Banke"] },
+          { id: "RAJASTHANI_FOLK", name: "Rajasthani Ghoomar & Folk", queries: ["Ghoomar Padmaavat", "Chaudhary Coke Studio", "Kesariya Balam", "Pallo Latke", "Chirmi Rajasthani"] },
+          { id: "HARYANVI_BASS", name: "Haryanvi Desi Bass", queries: ["52 Gaj Ka Daman", "Teri Aakhya Ka Yo Kajal", "Solid Body", "Masoom Sharma", "Dhanda Nyoliwala"] },
+          { id: "MARATHI_DHOL", name: "Marathi Dhol-Tasha & Zingaat", queries: ["Zingaat Sairat", "Apsara Aali", "Chandra", "Morya Morya", "Malhari"] },
+          { id: "GUJARATI_FOLK", name: "Gujarati Folk & Garba", queries: ["Khalasi Aditya Gadhvi", "Chogada", "Kamariya", "Dholida", "Sanedo"] },
+          { id: "PAHADI_NATI", name: "Himachali Nati & Pahadi", queries: ["Nati Himachali song", "Chamba Kitni Door", "Bedu Pako Baro Masa", "Pahadi dance song"] }
+        ]
+      },
+      {
+        id: "ROMANTIC_DATE",
+        name: "Romantic Date Night",
+        shortSub: "7 Romance Sets",
+        accentHex: "#fb7185",
+        accentRgb: "251, 113, 133",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["love", "ishq", "pyar", "kesariya", "raataan", "tum", "tera", "pehla", "monsoon", "romance"],
+        blockKeywords: ["bewafa", "breakup", "judai", "item", "hardstyle", "bhangra"],
+        baseQueries: ["Kesariya", "Raataan Lambiyan", "Apna Bana Le", "Shayad Love Aaj Kal", "Tum Se Hi", "Pehla Nasha"],
+        subEvents: [
+          { id: "FIRST_DATE", name: "First Date Butterflies", queries: ["Pehla Nasha", "Tera Hone Laga Hoon", "Shayad Love Aaj Kal", "Sweetheart Kedarnath", "Uff Teri Adaa"] },
+          { id: "DATE_DINNER", name: "Candlelight Dinner", queries: ["Raabta", "Pee Loon", "Tum Se Hi", "Zaalima", "Perfect Ed Sheeran"] },
+          { id: "MONSOON_ROMANCE", name: "Monsoon Romance", queries: ["Tip Tip Barsa Paani", "Rimjhim Gire Sawan", "Barso Re", "Sawan Aaya Hai", "Tum Hi Ho"] },
+          { id: "MIDNIGHT_WALK", name: "Midnight Long Walk", queries: ["Apna Bana Le", "Hawayein", "Enna Sona", "Subhanallah", "Yellow Coldplay"] },
+          { id: "ARIJIT_ATIF", name: "Arijit & Atif Romance", queries: ["Kesariya", "Raataan Lambiyan", "Jeene Laga Hoon", "Tera Ban Jaunga", "Dil Diyan Gallan"] },
+          { id: "COUPLE_DRIVE", name: "Late Night Couple Drive", queries: ["Lover Diljit Dosanjh", "Pasoori", "Excuses AP Dhillon", "Afreen Afreen", "Jashn-E-Bahaara"] },
+          { id: "STARGAZING_LOVE", name: "Stargazing Together", queries: ["A Thousand Years", "All of Me John Legend", "Thinking Out Loud", "Mere Haath Mein"] }
+        ]
+      },
+      {
+        id: "PATRIOTIC",
+        name: "Patriotic & Deshbhakti",
+        shortSub: "7 India Pride Sets",
+        accentHex: "#f97316",
+        accentRgb: "249, 115, 22",
+        defaultFx: "SMOOTH_FADE",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["india", "desh", "vande", "mataram", "mitti", "tiranga", "chak de", "jai ho", "sandese", "maa tujhe"],
+        blockKeywords: ["bewafa", "breakup", "item", "peg", "hookah"],
+        baseQueries: ["Teri Mitti Kesari", "Maa Tujhe Salaam", "Chak De India", "Jai Ho Slumdog Millionaire", "Sandese Aate Hain", "Ae Watan Raazi"],
+        subEvents: [
+          { id: "INDEPENDENCE_DAY", name: "15 Aug Independence Day", queries: ["Maa Tujhe Salaam A R Rahman", "Ae Watan Raazi", "Des Rangila Fanaa", "Yeh Jo Des Hai Tera", "Vande Mataram"] },
+          { id: "REPUBLIC_DAY", name: "26 Jan Republic Day", queries: ["Sare Jahan Se Achha", "Kandhon Se Milte Hain Kandhe", "Aisa Des Hai Mera", "Bharat Humko Jaan Se Pyara Hai"] },
+          { id: "ARMY_TRIBUTE", name: "Indian Army & Kargil Tribute", queries: ["Teri Mitti Kesari", "Sandese Aate Hain", "Challa Main Lad Jaana", "Lakshya Title Track", "Kar Har Maidaan Fateh"] },
+          { id: "CRICKET_WIN", name: "Team India Cricket Win", queries: ["Chak De India", "Lehra Do 83", "Jai Ho", "Suno Gaur Se Duniya Walon", "Zinda Bhaag Milkha"] },
+          { id: "VANDE_MATARAM", name: "Vande Mataram Specials", queries: ["Maa Tujhe Salaam", "Vande Mataram Lata Mangeshkar", "Ae Mere Watan Ke Logon", "Nanha Munna Rahi Hoon"] },
+          { id: "FOLK_PRIDE", name: "Deshbhakti Folk & Pride", queries: ["Rang De Basanti Title Track", "Roobaroo", "Chale Chalo Lagaan", "Sadda Haq"] },
+          { id: "YOUTH_NATION", name: "Youth & Nation Anthem", queries: ["Aashayein", "Apna Time Aayega", "Ziddi Dil", "Brothers Anthem"] }
+        ]
+      },
+      {
+        id: "GAMING_STREAM",
+        name: "Gaming & Stream Mode",
+        shortSub: "7 Esports Sets",
+        accentHex: "#00f2ff",
+        accentRgb: "0, 242, 255",
+        defaultFx: "FILTER_SWEEP",
+        defaultCut: "SMART_TUNE",
+        matchKeywords: ["phonk", "trap", "synthwave", "gaming", "electronic", "bass", "drop", "cyberpunk", "ncs", "alan walker"],
+        blockKeywords: ["bhajan", "aarti", "vidaai", "mehndi", "ghazal"],
+        baseQueries: ["Alan Walker Faded", "Marshmello Alone", "NEFFEX Fight Back", "Brazilian Phonk", "Imagine Dragons Believer", "TheFatRat Unity"],
+        subEvents: [
+          { id: "CLUTCH_MONTAGE", name: "BGMI & Valorant Clutch", queries: ["NEFFEX Fight Back", "Alan Walker Spectre", "TheFatRat Unity", "Elektronomia Sky High", "Warriyo Mortals"] },
+          { id: "DRIFT_PHONK", name: "Drift Phonk & Trap", queries: ["Brazilian Phonk", "Kordhell Murder In My Mind", "DVRST Close Eyes", "INTERWORLD METAMORPHOSIS"] },
+          { id: "SYNTHWAVE", name: "Cyberpunk Synthwave", queries: ["Midnight City M83", "Blinding Lights The Weeknd", "Kavinsky Nightcall", "The Weeknd Starboy"] },
+          { id: "STREAM_CHILL", name: "No-Copyright Stream Chill", queries: ["Lofi hip hop beats", "Disfigure Blank", "Janji Heroes Tonight", "DEAF KEV Invincible"] },
+          { id: "BOSS_FIGHT", name: "Boss Fight & Esports Hype", queries: ["Legends Never Die", "RISE League of Legends", "Warriors Imagine Dragons", "Believer Imagine Dragons"] },
+          { id: "RANK_PUSH", name: "Midnight Rank Push", queries: ["295 Sidhu Moose Wala", "Apna Time Aayega", "DIVINE Mirchi", "Till I Collapse Eminem"] },
+          { id: "VICTORY_ROYALE", name: "Victory Royale Celebration", queries: ["Crab Rave Noisestorm", "Levels Avicii", "Martin Garrix Animals", "Uptown Funk"] }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. SECONDARY VIBE FINE-TUNERS (With Smart Tune Duration Profiles!)
+     * =========================================================================
+     */
+    const VIBE_TUNERS = [
+      { id: "TRENDING", label: "Trending Hits", suffix: "latest hit", minSec: 52, maxSec: 76, labelTag: "Trending Stanza" },
+      { id: "HIGH_ENERGY", label: "High Energy Dance", suffix: "dance party", minSec: 42, maxSec: 62, labelTag: "High-Energy Hook" },
+      { id: "ROMANTIC", label: "Romantic & Melodic", suffix: "romantic hit", minSec: 72, maxSec: 108, labelTag: "Soulful Verse+Chorus" },
+      { id: "RETRO", label: "90s & 2000s Retro", suffix: "90s 2000s hit", minSec: 68, maxSec: 100, labelTag: "Classic Antara Cut" },
+      { id: "DHOL_FOLK", label: "Desi Dhol & Folk", suffix: "dhol folk", minSec: 48, maxSec: 70, labelTag: "Dhol Groove Cut" },
+      { id: "REMIXES", label: "Party Remixes", suffix: "DJ remix", minSec: 45, maxSec: 65, labelTag: "Club Drop Cut" },
+      { id: "CHILL", label: "Chill & Acoustic", suffix: "acoustic unplugged", minSec: 78, maxSec: 115, labelTag: "Extended Chill" }
+    ];
+
+    /**
+     * =========================================================================
+     * ENGINE STATE
+     * =========================================================================
+     */
+    const ANTI_REPEAT_STORAGE_KEY = "premx_recent_canonical_titles_v1";
+    const MAX_COOLDOWN_HISTORY = 50;
+
+    function loadPersistedCooldownTitles() {
+      try {
+        const raw = localStorage.getItem(ANTI_REPEAT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.slice(-MAX_COOLDOWN_HISTORY) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const state = {
+      isPlaying: false,
+      selectedLanguages: new Set(["ALL_MIX"]),
+      activePartyId: "WEDDING",
+      areModesHidden: false,
+      isDrawerOpen: false,
+      activeSubEventId: null,
+      activeVibeTuner: "TRENDING",
+      cutMode: "SMART_TUNE",
+      transitionFx: "BASS_SWAP",
+      masterVolume: 0.9,
+      queryCursor: 0,
+      queue: [],
+      localUploads: [],
+      playedIds: new Set(),
+      recentPlayedTitles: loadPersistedCooldownTitles(),
+      duplicatesFilteredCount: 0,
+      searchResults: [],
+      activeDeck: "A",
+      isCrossfading: false,
+      crossfadeStart: 0,
+      crossfadeDuration: 4.2,
+      isFetching: false,
+      stallCount: 0,
+      lastObservedTime: 0,
+      audioCtx: null,
+      analyser: null,
+      dsp: {
+        A: { lowShelf: null, lowPass: null, gain: null },
+        B: { lowShelf: null, lowPass: null, gain: null }
+      }
+    };
+
+    const decks = {
+      A: {
+        id: "A", el: new Audio(), track: null, status: "IDLE",
+        cueIn: 0, cueOut: 65, elapsed: 0, lastTick: 0,
+        lyrics: [], plainLyrics: "", hasSyncedLyrics: false,
+        lyricSnapped: false, stanzaLabel: "Smart Tune Lock"
+      },
+      B: {
+        id: "B", el: new Audio(), track: null, status: "IDLE",
+        cueIn: 0, cueOut: 65, elapsed: 0, lastTick: 0,
+        lyrics: [], plainLyrics: "", hasSyncedLyrics: false,
+        lyricSnapped: false, stanzaLabel: "Smart Tune Lock"
+      }
+    };
+    decks.A.el.preload = "auto";
+    decks.B.el.preload = "auto";
+
+    /**
+     * =========================================================================
+     * CANONICAL DEDUPLICATION & ANTI-REPEAT GUARD
+     * =========================================================================
+     */
+    const BANNED_VARIANT_REGEX = /\b(karaoke|ringtone|8d audio|instrumental cover|tribute to|originally performed)\b/i;
+
+    function normalizeSongTitle(rawTitle) {
+      if (!rawTitle) return "";
+      let s = decodeHtmlEntities(String(rawTitle)).toLowerCase();
+      s = s.replace(/\([^)]*\)/g, " ");
+      s = s.replace(/\[[^\]]*\]/g, " ");
+      s = s.replace(/\b(from|feat\.?|ft\.?|full video|lyrical|audio song|video song|official|single|version|unplugged|reprise|lofi|lo-fi|slowed|reverb|remix)\b.*$/i, " ");
+      s = s.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+      return s;
+    }
+
+    function getPrimaryArtistNormalized(artistStr) {
+      if (!artistStr) return "";
+      const first = decodeHtmlEntities(String(artistStr)).split(/[,&|/]|feat\.?|ft\.?/i)[0] || "";
+      return first.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function isTitleFuzzyMatch(a, b) {
+      if (!a || !b) return false;
+      if (a === b) return true;
+      if (a.length >= 6 && b.length >= 6) {
+        if (a.startsWith(b) || b.startsWith(a)) return true;
+      }
+      return false;
+    }
+
+    function isDuplicateTrack(track, extraCanonSet = null) {
+      if (!track) return true;
+      if (state.playedIds.has(track.id)) return true;
+
+      const canon = track.canonicalTitle || normalizeSongTitle(track.title);
+      if (!canon) return true;
+      if (extraCanonSet && extraCanonSet.has(canon)) return true;
+
+      for (const recent of state.recentPlayedTitles) {
+        if (isTitleFuzzyMatch(canon, recent)) return true;
+      }
+      for (const qTrack of state.queue) {
+        if (isTitleFuzzyMatch(canon, qTrack.canonicalTitle)) return true;
+      }
+      if (decks.A.track && isTitleFuzzyMatch(canon, decks.A.track.canonicalTitle)) return true;
+      if (decks.B.track && isTitleFuzzyMatch(canon, decks.B.track.canonicalTitle)) return true;
+
+      return false;
+    }
+
+    function recordPlayedCanonicalTitle(track) {
+      if (!track) return;
+      state.playedIds.add(track.id);
+      const canon = track.canonicalTitle || normalizeSongTitle(track.title);
+      if (!canon) return;
+      state.recentPlayedTitles = state.recentPlayedTitles.filter(t => t !== canon);
+      state.recentPlayedTitles.push(canon);
+      if (state.recentPlayedTitles.length > MAX_COOLDOWN_HISTORY) {
+        state.recentPlayedTitles = state.recentPlayedTitles.slice(-MAX_COOLDOWN_HISTORY);
+      }
+      try {
+        localStorage.setItem(ANTI_REPEAT_STORAGE_KEY, JSON.stringify(state.recentPlayedTitles));
+      } catch (e) {}
+    }
+
+    function updateAntiRepeatBadge() {
+      const el = document.getElementById("antiRepeatBadge");
+      if (el) {
+        el.textContent = `Anti-Repeat Active · ${state.duplicatesFilteredCount} duplicates filtered`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * WEB AUDIO API DUAL-DECK DSP GRAPH (Bass-Swap, Filter Sweep & Analyser)
+     * =========================================================================
+     */
+    function initWebAudioGraph() {
+      try {
+        if (!state.audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          state.audioCtx = new AudioCtx();
+          state.analyser = state.audioCtx.createAnalyser();
+          state.analyser.fftSize = 128;
+          state.analyser.smoothingTimeConstant = 0.82;
+          state.analyser.connect(state.audioCtx.destination);
+
+          ["A", "B"].forEach(deckId => {
+            try {
+              const source = state.audioCtx.createMediaElementSource(decks[deckId].el);
+              const lowShelf = state.audioCtx.createBiquadFilter();
+              lowShelf.type = "lowshelf";
+              lowShelf.frequency.value = 175;
+              lowShelf.gain.value = 0;
+
+              const lowPass = state.audioCtx.createBiquadFilter();
+              lowPass.type = "lowpass";
+              lowPass.frequency.value = 20000;
+              lowPass.Q.value = 0.72;
+
+              const gainNode = state.audioCtx.createGain();
+              gainNode.gain.value = 1.0;
+
+              source.connect(lowShelf);
+              lowShelf.connect(lowPass);
+              lowPass.connect(gainNode);
+              gainNode.connect(state.analyser);
+
+              state.dsp[deckId] = {
+                source,
+                lowShelf,
+                lowPass,
+                gain: gainNode,
+                connected: true
+              };
+            } catch (deckErr) {
+              state.dsp[deckId].connected = false;
+            }
+          });
+        }
+
+        if (state.audioCtx && state.audioCtx.state === "suspended") {
+          state.audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function setDeckVolume(deckId, normalizedVol) {
+      const deck = decks[deckId];
+      if (!deck) return;
+      const clamped = Math.max(0, Math.min(1, Number(normalizedVol) || 0));
+      const finalVol = Math.max(0, Math.min(1, clamped * state.masterVolume));
+
+      const dspNode = state.dsp[deckId];
+      if (state.audioCtx && dspNode && dspNode.connected && dspNode.gain) {
+        deck.el.volume = 1.0;
+        try {
+          dspNode.gain.gain.setTargetAtTime(finalVol, state.audioCtx.currentTime, 0.025);
+        } catch (e) {
+          deck.el.volume = finalVol;
+        }
+      } else {
+        deck.el.volume = finalVol;
+      }
+    }
+
+    function resetDeckDsp(deckId) {
+      const dspNode = state.dsp[deckId];
+      if (!state.audioCtx || !dspNode || !dspNode.connected) return;
+      try {
+        const now = state.audioCtx.currentTime;
+        if (dspNode.lowShelf) dspNode.lowShelf.gain.setTargetAtTime(0, now, 0.03);
+        if (dspNode.lowPass) dspNode.lowPass.frequency.setTargetAtTime(20000, now, 0.03);
+      } catch (e) {}
+    }
+
+    function applyTransitionDsp(outId, inId, t) {
+      if (!state.audioCtx) return;
+      const outDsp = state.dsp[outId];
+      const inDsp = state.dsp[inId];
+      if (!outDsp || !inDsp || !outDsp.connected || !inDsp.connected) return;
+
+      try {
+        const now = state.audioCtx.currentTime;
+        if (state.transitionFx === "BASS_SWAP") {
+          const outBassDb = -20 * Math.min(1, t * 1.4);
+          const inBassDb = t < 0.48 ? -16 * (1 - t / 0.48) : 0;
+          const outLpf = 20000 * Math.pow(2400 / 20000, Math.max(0, (t - 0.35) / 0.65));
+          outDsp.lowShelf.gain.setTargetAtTime(outBassDb, now, 0.03);
+          inDsp.lowShelf.gain.setTargetAtTime(inBassDb, now, 0.03);
+          outDsp.lowPass.frequency.setTargetAtTime(outLpf, now, 0.03);
+          inDsp.lowPass.frequency.setTargetAtTime(20000, now, 0.03);
+        } else if (state.transitionFx === "FILTER_SWEEP") {
+          const outFreq = 20000 * Math.pow(360 / 20000, t);
+          const inFreq = 520 * Math.pow(20000 / 520, t);
+          outDsp.lowPass.frequency.setTargetAtTime(outFreq, now, 0.03);
+          inDsp.lowPass.frequency.setTargetAtTime(inFreq, now, 0.03);
+          outDsp.lowShelf.gain.setTargetAtTime(0, now, 0.03);
+          inDsp.lowShelf.gain.setTargetAtTime(0, now, 0.03);
+        } else {
+          outDsp.lowShelf.gain.setTargetAtTime(0, now, 0.03);
+          inDsp.lowShelf.gain.setTargetAtTime(0, now, 0.03);
+          outDsp.lowPass.frequency.setTargetAtTime(20000, now, 0.03);
+          inDsp.lowPass.frequency.setTargetAtTime(20000, now, 0.03);
+        }
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * ONLINE FULL-LENGTH MUSIC ENGINE (Multi-Mirror Saavn Full Tracks + Fallback)
+     * =========================================================================
+     */
+    const SAAVN_API_MIRRORS = [
+      "https://saavn.sumit.co/api/search/songs",
+      "https://saavn.dev/api/search/songs",
+      "https://jiosaavn-api-privatecvc2.vercel.app/search/songs"
+    ];
+
+    function decodeHtmlEntities(str) {
+      if (!str) return "";
+      const txt = document.createElement("textarea");
+      txt.innerHTML = String(str);
+      return txt.value;
+    }
+
+    function estimateTrackBpm(trackId, genre) {
+      let hash = 0;
+      const str = String(trackId);
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      const g = (genre || "").toLowerCase();
+      if (g.includes("dance") || g.includes("electronic") || g.includes("house")) return 124 + (Math.abs(hash) % 10);
+      if (g.includes("hip-hop") || g.includes("rap")) return 92 + (Math.abs(hash) % 16);
+      return 112 + (Math.abs(hash) % 22);
+    }
+
+    async function fetchFullLengthSaavnCatalog(term, langBadge = "MIX", requiredLangFilter = null) {
+      for (const baseUrl of SAAVN_API_MIRRORS) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5500);
+          const url = `${baseUrl}?query=${encodeURIComponent(term)}&limit=30`;
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+
+          const json = await res.json();
+          const results = (json && json.data && Array.isArray(json.data.results)) ? json.data.results : [];
+          if (results.length === 0) continue;
+
+          const mapped = [];
+          for (const item of results) {
+            const rawName = decodeHtmlEntities(item.name || item.title || "");
+            if (!rawName) continue;
+
+            let streamUrl = "";
+            if (Array.isArray(item.downloadUrl) && item.downloadUrl.length > 0) {
+              const q320 = item.downloadUrl.find(d => d.quality === "320kbps");
+              const q160 = item.downloadUrl.find(d => d.quality === "160kbps");
+              const best = q160 || q320 || item.downloadUrl[item.downloadUrl.length - 1];
+              streamUrl = best && (best.url || best.link) ? (best.url || best.link) : "";
+            }
+            if (!streamUrl) continue;
+
+            let artistStr = "Artist";
+            if (item.artists && Array.isArray(item.artists.primary) && item.artists.primary.length > 0) {
+              artistStr = item.artists.primary.map(a => decodeHtmlEntities(a.name)).filter(Boolean).join(", ");
+            } else if (item.primaryArtists) {
+              artistStr = decodeHtmlEntities(item.primaryArtists);
+            }
+
+            const albumStr = item.album && item.album.name ? decodeHtmlEntities(item.album.name) : "";
+            const combined = `${rawName} ${artistStr} ${albumStr}`;
+            if (BANNED_VARIANT_REGEX.test(combined)) {
+              state.duplicatesFilteredCount++;
+              continue;
+            }
+
+            const itemLang = (item.language || "").toLowerCase();
+            if (requiredLangFilter && itemLang && !requiredLangFilter.includes(itemLang)) {
+              continue;
+            }
+
+            const canonicalTitle = normalizeSongTitle(rawName);
+            if (!canonicalTitle) continue;
+
+            let artworkUrl = "https://placehold.co/600x600/11131b/f59e0b?text=PREMX+DJ";
+            if (Array.isArray(item.image) && item.image.length > 0) {
+              const bestImg = item.image[item.image.length - 1];
+              if (bestImg && (bestImg.url || bestImg.link)) artworkUrl = bestImg.url || bestImg.link;
+            }
+
+            const durSec = Number(item.duration) || 220;
+            if (durSec < 65) continue;
+
+            const resolvedBadge = itemLang ? itemLang.toUpperCase() : langBadge;
+
+            mapped.push({
+              id: `sv_${item.id}`,
+              title: rawName,
+              canonicalTitle,
+              primaryArtist: getPrimaryArtistNormalized(artistStr),
+              artist: artistStr,
+              genre: resolvedBadge,
+              languageBadge: langBadge === "MIX" ? resolvedBadge : langBadge,
+              artwork: artworkUrl,
+              streamUrl,
+              bpm: estimateTrackBpm(item.id, resolvedBadge),
+              durationSec: durSec,
+              isFullLength: true,
+              isLocalFile: false
+            });
+          }
+
+          if (mapped.length > 0) return mapped;
+        } catch (e) {}
+      }
+      return [];
+    }
+
+    async function fetchItunesCatalog(term, countryCode = "in", langBadge = "MIX") {
+      try {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=${countryCode}&limit=25`;
+        const res = await fetch(url);
+        if (!res.ok) return [];
+        const data = await res.json();
+
+        return (data.results || [])
+          .filter(item => {
+            if (!item.previewUrl || !item.trackName) return false;
+            const combined = `${item.trackName} ${item.artistName || ""} ${item.collectionName || ""}`;
+            if (BANNED_VARIANT_REGEX.test(combined)) {
+              state.duplicatesFilteredCount++;
+              return false;
+            }
+            return normalizeSongTitle(item.trackName).length > 0;
+          })
+          .map(item => ({
+            id: `it_${item.trackId}`,
+            title: item.trackName,
+            canonicalTitle: normalizeSongTitle(item.trackName),
+            primaryArtist: getPrimaryArtistNormalized(item.artistName),
+            artist: item.artistName || "Artist",
+            genre: item.primaryGenreName || "Music",
+            languageBadge: `${langBadge} · 30s`,
+            artwork: (item.artworkUrl100 || "").replace("100x100bb", "600x600bb"),
+            streamUrl: item.previewUrl,
+            bpm: estimateTrackBpm(item.trackId, item.primaryGenreName),
+            durationSec: 30,
+            isFullLength: false,
+            isLocalFile: false
+          }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    /**
+     * =========================================================================
+     * STRICT MODE & SUB-EVENT QUERY BUILDER + RELEVANCE SCORING
+     * =========================================================================
+     */
+    function getActiveModeContext() {
+      const partyObj = PARTY_MODES.find(p => p.id === state.activePartyId) || PARTY_MODES[0];
+      const subObj = state.activeSubEventId
+        ? partyObj.subEvents.find(s => s.id === state.activeSubEventId)
+        : null;
+      return { partyObj, subObj };
+    }
+
+    function scoreTrackForActiveMode(track, querySeedWords = []) {
+      const { partyObj, subObj } = getActiveModeContext();
+      const text = `${track.title} ${track.artist} ${track.genre}`.toLowerCase();
+
+      const blocked = partyObj.blockKeywords || [];
+      for (const bad of blocked) {
+        if (text.includes(bad)) return -100;
+      }
+
+      let score = track.isFullLength ? 30 : 5;
+
+      for (const w of querySeedWords) {
+        if (w.length >= 3 && text.includes(w)) {
+          score += 18;
+        }
+      }
+
+      const preferred = partyObj.matchKeywords || [];
+      for (const kw of preferred) {
+        if (text.includes(kw)) score += 12;
+      }
+
+      if (subObj) {
+        const subWords = subObj.name.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+        for (const sw of subWords) {
+          if (text.includes(sw)) score += 14;
+        }
+      }
+
+      return score;
+    }
+
+    function buildSmartSearchQuery() {
+      const langs = Array.from(state.selectedLanguages);
+      const pickedLangId = langs[state.queryCursor % langs.length] || "ALL_MIX";
+      const langObj = LANGUAGES.find(l => l.id === pickedLangId) || LANGUAGES[0];
+      const { partyObj, subObj } = getActiveModeContext();
+      const tunerObj = VIBE_TUNERS.find(v => v.id === state.activeVibeTuner) || VIBE_TUNERS[0];
+
+      const isEnglishOnly = langs.length === 1 && langs[0] === "ENGLISH";
+      const countryCode = isEnglishOnly ? "us" : "in";
+
+      const modeQueries = subObj
+        ? [...subObj.queries]
+        : [
+            ...partyObj.baseQueries,
+            ...partyObj.subEvents.flatMap(se => se.queries.slice(0, 2))
+          ];
+
+      let query = "";
+      let requiredLangFilter = null;
+
+      if (pickedLangId === "ALL_MIX") {
+        query = modeQueries[state.queryCursor % modeQueries.length];
+      } else if (isEnglishOnly) {
+        requiredLangFilter = ["english"];
+        const engModeMap = {
+          WEDDING: ["Marry You Bruno Mars", "Sugar Maroon 5", "Uptown Funk", "Perfect Ed Sheeran", "Can't Stop The Feeling"],
+          BIRTHDAY: ["Birthday Katy Perry", "24K Magic Bruno Mars", "Celebration Kool and the Gang", "Happy Pharrell Williams", "Uptown Funk"],
+          ANNIVERSARY: ["Perfect Ed Sheeran", "All of Me John Legend", "Thinking Out Loud", "A Thousand Years", "Just The Way You Are"],
+          HOUSE_PARTY: ["Dua Lipa Levitating", "The Weeknd Blinding Lights", "Calvin Harris Summer", "One Kiss", "Titanium David Guetta"],
+          CLUB_NIGHT: ["Starboy The Weeknd", "Don't Start Now Dua Lipa", "Fein Travis Scott", "Mi Gente J Balvin", "God's Plan Drake"],
+          RAVE_EDM: ["Martin Garrix Animals", "Avicii Levels", "David Guetta Titanium", "Swedish House Mafia Don't You Worry Child", "Fisher Losing It"],
+          COLLEGE_FEST: ["Believer Imagine Dragons", "Counting Stars OneRepublic", "Shape of You Ed Sheeran", "Thunder Imagine Dragons", "Numb Linkin Park"],
+          FESTIVALS: ["Don't You Worry Child", "Wake Me Up Avicii", "Firework Katy Perry", "Celebration", "Uptown Funk"],
+          LONG_DRIVE: ["Blinding Lights The Weeknd", "Yellow Coldplay", "Sunflower Post Malone", "Midnight City M83", "Riptide Vance Joy"],
+          LATE_NIGHT_CHILL: ["Lofi hip hop beats", "Heat Waves Glass Animals", "Sweater Weather", "After Hours The Weeknd", "Let Her Go"],
+          GYM_WORKOUT: ["Till I Collapse Eminem", "Stronger Kanye West", "Eye of the Tiger", "Lose Yourself Eminem", "Believer Imagine Dragons"],
+          SUFI_QAWWALI: ["Spiritual ambient chant", "Nusrat Fateh Ali Khan", "Coke Studio", "Acoustic soul"],
+          CAFE_ACOUSTIC: ["Photograph Ed Sheeran", "Sunday Morning Maroon 5", "Yellow Coldplay", "I'm Yours Jason Mraz", "Say You Won't Let Go"],
+          DEVOTIONAL_BHAKTI: ["Gayatri Mantra", "Peaceful meditation chant", "Deva Shree Ganesha", "Om chant"],
+          HEARTBREAK_SAD: ["Someone Like You Adele", "Fix You Coldplay", "Let Her Go Passenger", "Say Something", "When I Was Your Man Bruno Mars"],
+          POOL_BEACH: ["Calvin Harris Summer", "Despacito Luis Fonsi", "Lean On Major Lazer", "Kygo Firestone", "Hips Don't Lie Shakira"],
+          CORPORATE: ["Uptown Funk Bruno Mars", "Hall of Fame The Script", "Unstoppable Sia", "Counting Stars OneRepublic"],
+          FAREWELL_REUNION: ["See You Again Wiz Khalifa", "Photograph Ed Sheeran", "Good Riddance Green Day", "Counting Stars"],
+          BABY_SHOWER: ["Isn't She Lovely Stevie Wonder", "You Are My Sunshine", "Can't Stop The Feeling", "Happy Pharrell Williams"],
+          RETRO_GOLD: ["Billie Jean Michael Jackson", "Take On Me a-ha", "Summer of 69 Bryan Adams", "Hotel California"],
+          DESI_BHANGRA: ["Mundian To Bach Ke Panjabi MC", "Beware of the Boys", "Lean On Major Lazer", "Turn Down for What"],
+          ROMANTIC_DATE: ["Perfect Ed Sheeran", "Thinking Out Loud", "Just The Way You Are", "A Thousand Years"],
+          PATRIOTIC: ["Jai Ho", "Hall of Fame The Script", "Unstoppable Sia", "We Are The Champions Queen"],
+          GAMING_STREAM: ["Alan Walker Faded", "NEFFEX Fight Back", "TheFatRat Unity", "Legends Never Die"]
+        };
+        const pool = engModeMap[partyObj.id] || langObj.queries;
+        query = pool[state.queryCursor % pool.length];
+      } else {
+        const langMap = {
+          HINDI: ["hindi"],
+          PUNJABI: ["punjabi"],
+          RAJASTHANI: ["rajasthani", "marwadi", "hindi"],
+          HARYANVI: ["haryanvi", "hindi"],
+          GUJARATI: ["gujarati", "hindi"],
+          BHOJPURI: ["bhojpuri"],
+          SOUTH: ["tamil", "telugu"],
+          MARATHI: ["marathi", "hindi"]
+        };
+        requiredLangFilter = langMap[pickedLangId] || null;
+
+        if (pickedLangId === "HINDI") {
+          query = modeQueries[state.queryCursor % modeQueries.length];
+        } else if (pickedLangId === "PUNJABI") {
+          const baseModeSeed = modeQueries[state.queryCursor % modeQueries.length];
+          query = state.queryCursor % 2 === 0
+            ? `${baseModeSeed} Punjabi`
+            : `${langObj.queries[state.queryCursor % langObj.queries.length]} ${subObj ? subObj.name : partyObj.name}`;
+        } else {
+          const langSeed = langObj.queries[state.queryCursor % langObj.queries.length];
+          const modeHint = subObj ? subObj.name : partyObj.name;
+          query = state.queryCursor % 2 === 0 ? langSeed : `${langObj.langTag} ${modeHint} song`;
+        }
+      }
+
+      if (state.queryCursor % 4 === 3 && tunerObj && tunerObj.id !== "TRENDING") {
+        query = `${query} ${tunerObj.suffix}`;
+      }
+
+      state.queryCursor++;
+      const badgeText = subObj
+        ? `${subObj.name.toUpperCase()}`
+        : (pickedLangId === "ALL_MIX" ? partyObj.name.toUpperCase() : `${langObj.label.toUpperCase()} · ${partyObj.name.toUpperCase()}`);
+
+      return {
+        query,
+        countryCode,
+        langBadge: badgeText,
+        requiredLangFilter
+      };
+    }
+
+    async function replenishQueue(notifyUser = false) {
+      if (state.isFetching) return;
+      state.isFetching = true;
+
+      let scoredCandidates = [];
+      let attempts = 0;
+
+      while (scoredCandidates.length < 10 && attempts < 6) {
+        attempts++;
+        const { query, countryCode, langBadge, requiredLangFilter } = buildSmartSearchQuery();
+        const seedWords = query.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+
+        let fetched = await fetchFullLengthSaavnCatalog(query, langBadge, requiredLangFilter);
+        if (fetched.length === 0) {
+          fetched = await fetchFullLengthSaavnCatalog(query, langBadge, null);
+        }
+        if (fetched.length < 2 && state.cutMode !== "FULL_SONG") {
+          const itunesFallback = await fetchItunesCatalog(query, countryCode, langBadge);
+          fetched = [...fetched, ...itunesFallback];
+        }
+
+        const batchCanonSet = new Set(scoredCandidates.map(item => item.track.canonicalTitle));
+        for (const track of fetched) {
+          const modeScore = scoreTrackForActiveMode(track, seedWords);
+          if (modeScore < 0) continue;
+
+          if (isDuplicateTrack(track, batchCanonSet)) {
+            state.duplicatesFilteredCount++;
+            continue;
+          }
+          let fuzzyHitInBatch = false;
+          for (const existingCanon of batchCanonSet) {
+            if (isTitleFuzzyMatch(track.canonicalTitle, existingCanon)) {
+              fuzzyHitInBatch = true;
+              break;
+            }
+          }
+          if (fuzzyHitInBatch) {
+            state.duplicatesFilteredCount++;
+            continue;
+          }
+
+          batchCanonSet.add(track.canonicalTitle);
+          scoredCandidates.push({ track, score: modeScore + Math.random() * 6 });
+        }
+      }
+
+      scoredCandidates.sort((a, b) => b.score - a.score);
+      const collected = scoredCandidates.map(item => item.track);
+
+      const spaced = [];
+      const deferred = [];
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      const lastKnownTrack = state.queue[state.queue.length - 1] || decks[standbyId].track || decks[state.activeDeck].track;
+      let prevArtist = lastKnownTrack ? (lastKnownTrack.primaryArtist || getPrimaryArtistNormalized(lastKnownTrack.artist)) : "";
+
+      for (const track of collected) {
+        if (prevArtist && track.primaryArtist === prevArtist) {
+          deferred.push(track);
+        } else {
+          spaced.push(track);
+          prevArtist = track.primaryArtist;
+        }
+      }
+      for (const track of deferred) spaced.push(track);
+
+      state.queue.push(...spaced);
+      state.isFetching = false;
+      updateAntiRepeatBadge();
+      renderUpcomingQueue();
+
+      if (!decks[standbyId].track && state.queue.length > 0) {
+        loadNextIntoStandbyDeck();
+      }
+
+      if (notifyUser) {
+        const { partyObj, subObj } = getActiveModeContext();
+        showToast(`Loaded ${spaced.length} songs for ${subObj ? subObj.name : partyObj.name}`);
+      }
+    }
+
+    async function resetAntiRepeatHistory() {
+      state.recentPlayedTitles = [];
+      state.playedIds.clear();
+      state.duplicatesFilteredCount = 0;
+      try { localStorage.removeItem(ANTI_REPEAT_STORAGE_KEY); } catch (e) {}
+      updateAntiRepeatBadge();
+      showToast("Anti-Repeat 50-song cooldown history cleared");
+      await replenishQueue(false);
+    }
+
+    function popNextFromQueue() {
+      if (state.queue.length < 6 && !state.isFetching) {
+        replenishQueue(false);
+      }
+
+      const activeTrack = decks[state.activeDeck].track;
+      const activeArtist = activeTrack ? (activeTrack.primaryArtist || getPrimaryArtistNormalized(activeTrack.artist)) : "";
+
+      let pickIdx = 0;
+      if (activeArtist && state.queue.length > 1) {
+        const diffArtistIdx = state.queue.findIndex(t => (t.primaryArtist || getPrimaryArtistNormalized(t.artist)) !== activeArtist);
+        if (diffArtistIdx !== -1 && diffArtistIdx <= 3) {
+          pickIdx = diffArtistIdx;
+        }
+      }
+
+      const [next] = state.queue.splice(pickIdx, 1);
+      if (next) recordPlayedCanonicalTitle(next);
+      renderUpcomingQueue();
+      return next;
+    }
+
+    /**
+     * =========================================================================
+     * SMART TUNE-ADAPTIVE STANZA & FULL-SONG PLAYBACK ENGINE
+     * =========================================================================
+     */
+    function parseLrcTimestamps(lrcText) {
+      if (!lrcText) return [];
+      const lines = lrcText.split(/\r?\n/);
+      const parsed = [];
+      const regex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\](.*)/;
+      for (const raw of lines) {
+        const m = raw.match(regex);
+        if (!m) continue;
+        const mins = parseInt(m[1], 10);
+        const secs = parseInt(m[2], 10);
+        const msStr = (m[3] || "0").padEnd(3, "0").slice(0, 3);
+        const time = mins * 60 + secs + parseInt(msStr, 10) / 1000;
+        const text = m[4].trim();
+        if (text && !/^[\s♪♫\-–—]+$/.test(text)) {
+          parsed.push({ time, text });
+        }
+      }
+      return parsed.sort((a, b) => a.time - b.time);
+    }
+
+    function getSmartTuneTargetBounds() {
+      const tuner = VIBE_TUNERS.find(v => v.id === state.activeVibeTuner) || VIBE_TUNERS[0];
+      const { partyObj } = getActiveModeContext();
+
+      let minSec = tuner.minSec;
+      let maxSec = tuner.maxSec;
+
+      if (["ROMANTIC_DATE", "SUFI_QAWWALI", "LATE_NIGHT_CHILL", "LONG_DRIVE", "HEARTBREAK_SAD", "CAFE_ACOUSTIC", "DEVOTIONAL_BHAKTI"].includes(partyObj.id)) {
+        minSec = Math.max(minSec, 70);
+        maxSec = Math.max(maxSec, 105);
+      } else if (["CLUB_NIGHT", "RAVE_EDM", "GYM_WORKOUT", "DESI_BHANGRA"].includes(partyObj.id)) {
+        minSec = Math.min(minSec, 48);
+        maxSec = Math.min(maxSec, 68);
+      }
+
+      return { minSec, maxSec, labelTag: tuner.labelTag };
+    }
+
+    function calculateLyricAdaptiveWindow(deck, actualDur) {
+      const track = deck.track;
+      if (!track) return { cueIn: 0, cueOut: 65, stanzaLabel: "Smart Tune Lock" };
+
+      const dur = (actualDur && !isNaN(actualDur) && actualDur > 5) ? actualDur : (track.durationSec || 220);
+
+      if (dur <= 36) {
+        return {
+          cueIn: 0.0,
+          cueOut: Math.max(12, dur - 0.5),
+          stanzaLabel: `${Math.round(dur)}s Preview`
+        };
+      }
+
+      if (state.cutMode === "FULL_SONG") {
+        return {
+          cueIn: 0.0,
+          cueOut: Math.max(25, dur - 2.2),
+          stanzaLabel: `Full Song (${formatTime(dur)})`
+        };
+      }
+
+      const tuneBounds = getSmartTuneTargetBounds();
+      let minWindowSec = tuneBounds.minSec;
+      let maxWindowSec = tuneBounds.maxSec;
+      let modeTag = tuneBounds.labelTag;
+
+      if (state.cutMode === "LYRIC_SHORT") {
+        minWindowSec = 32;
+        maxWindowSec = 50;
+        modeTag = "1 Stanza";
+      } else if (state.cutMode === "LYRIC_EXTENDED") {
+        minWindowSec = 78;
+        maxWindowSec = 118;
+        modeTag = "2 Stanzas";
+      }
+
+      if (track.isLocalFile && typeof track.detectedCueIn === "number" && !deck.hasSyncedLyrics) {
+        const targetSpan = Math.round((minWindowSec + maxWindowSec) / 2);
+        const cueIn = Math.min(track.detectedCueIn, Math.max(0, dur - targetSpan - 4));
+        const cueOut = Math.min(dur - 1.5, cueIn + targetSpan);
+        return {
+          cueIn,
+          cueOut,
+          stanzaLabel: `${Math.round(cueOut - cueIn)}s · ${modeTag}`
+        };
+      }
+
+      if (deck.hasSyncedLyrics && deck.lyrics.length >= 4) {
+        const lines = deck.lyrics;
+        const minIntroSkip = Math.min(28, Math.max(6, dur * 0.1));
+        let startIdx = lines.findIndex(l => l.time >= minIntroSkip && l.time <= dur - minWindowSec - 6);
+        if (startIdx === -1) startIdx = 0;
+
+        for (let i = startIdx; i < Math.min(lines.length - 3, startIdx + 4); i++) {
+          if (i > 0 && (lines[i].time - lines[i - 1].time) >= 2.0 && lines[i].time <= dur - minWindowSec - 6) {
+            startIdx = i;
+            break;
+          }
+        }
+
+        const startLine = lines[startIdx];
+        const cueIn = Math.max(0, startLine.time - 0.35);
+
+        let chosenEndIdx = -1;
+        let fallbackEndIdx = -1;
+
+        for (let j = startIdx + 1; j < lines.length; j++) {
+          const elapsedFromStart = lines[j].time - cueIn;
+          if (elapsedFromStart < minWindowSec) continue;
+          if (elapsedFromStart > maxWindowSec) break;
+
+          fallbackEndIdx = j;
+
+          const nextLine = lines[j + 1];
+          const gapAfter = nextLine ? (nextLine.time - lines[j].time) : 3.5;
+          const lineCount = (j - startIdx) + 1;
+
+          if (gapAfter >= 1.6 && lineCount >= 5) {
+            chosenEndIdx = j;
+            break;
+          }
+          if (lineCount === 8 || lineCount === 10 || lineCount === 12) {
+            chosenEndIdx = j;
+          }
+        }
+
+        const finalIdx = chosenEndIdx !== -1 ? chosenEndIdx : (fallbackEndIdx !== -1 ? fallbackEndIdx : Math.min(lines.length - 1, startIdx + 7));
+        const endLine = lines[finalIdx];
+        const nextAfterEnd = lines[finalIdx + 1];
+
+        let naturalEndSec = endLine.time + 1.8;
+        if (nextAfterEnd && nextAfterEnd.time > endLine.time) {
+          naturalEndSec = Math.min(endLine.time + 2.0, nextAfterEnd.time - 0.15);
+        }
+
+        const cueOut = Math.min(dur - 1.5, Math.max(cueIn + minWindowSec, naturalEndSec));
+        const dynamicDur = Math.round(cueOut - cueIn);
+
+        return {
+          cueIn,
+          cueOut,
+          stanzaLabel: `${dynamicDur}s · ${modeTag}`
+        };
+      }
+
+      const targetSpan = Math.round((minWindowSec + maxWindowSec) / 2);
+      const cueIn = Math.min(12.0, Math.max(0, dur * 0.06));
+      const cueOut = Math.min(dur - 1.5, cueIn + targetSpan);
+
+      return {
+        cueIn,
+        cueOut,
+        stanzaLabel: `${Math.round(cueOut - cueIn)}s · ${modeTag}`
+      };
+    }
+
+    async function fetchAndAttachLyrics(deckId, track) {
+      const deck = decks[deckId];
+      if (!deck || !track || track.isLocalFile) return;
+
+      deck.lyrics = [];
+      deck.plainLyrics = "";
+      deck.hasSyncedLyrics = false;
+      deck.lyricSnapped = false;
+
+      if (deckId === state.activeDeck) {
+        updateLiveLyricsUI(deck, 0);
+      }
+
+      try {
+        const cleanTitle = track.canonicalTitle || normalizeSongTitle(track.title);
+        const cleanArtist = track.primaryArtist || getPrimaryArtistNormalized(track.artist);
+
+        let lyricRecord = null;
+
+        const exactUrl = `https://lrclib.net/api/get?track_name=${encodeURIComponent(cleanTitle)}&artist_name=${encodeURIComponent(cleanArtist)}`;
+        const exactRes = await fetch(exactUrl);
+        if (exactRes.ok) {
+          lyricRecord = await exactRes.json();
+        }
+
+        if (!lyricRecord || !lyricRecord.syncedLyrics) {
+          const searchUrl = `https://lrclib.net/api/search?q=${encodeURIComponent(`${cleanTitle} ${cleanArtist}`)}`;
+          const searchRes = await fetch(searchUrl);
+          if (searchRes.ok) {
+            const candidates = await searchRes.json();
+            if (Array.isArray(candidates) && candidates.length > 0) {
+              const withSynced = candidates.find(c => c.syncedLyrics && c.syncedLyrics.trim().length > 20);
+              lyricRecord = withSynced || candidates[0];
+            }
+          }
+        }
+
+        if (!lyricRecord || !deck.track || deck.track.id !== track.id) return;
+
+        if (lyricRecord.syncedLyrics) {
+          const parsed = parseLrcTimestamps(lyricRecord.syncedLyrics);
+          if (parsed.length > 0) {
+            deck.lyrics = parsed;
+            deck.hasSyncedLyrics = true;
+          }
+        }
+        if (lyricRecord.plainLyrics) {
+          deck.plainLyrics = lyricRecord.plainLyrics;
+        }
+
+        const win = calculateLyricAdaptiveWindow(deck, deck.el.duration);
+        deck.cueIn = win.cueIn;
+        deck.cueOut = win.cueOut;
+        deck.stanzaLabel = win.stanzaLabel;
+        deck.lyricSnapped = true;
+
+        if (deck.status === "READY" || deck.status === "BUFFERING" || (deck.status === "PLAYING" && deck.elapsed < 1.5)) {
+          try {
+            deck.el.currentTime = deck.cueIn;
+          } catch (e) {}
+        }
+
+        if (deckId === state.activeDeck) {
+          updateNowPlayingUI();
+          updateLiveLyricsUI(deck, deck.el.currentTime || deck.cueIn);
+        } else {
+          updateUpNextCard();
+        }
+      } catch (e) {}
+    }
+
+    function updateLiveLyricsUI(deck, currentTimeSec) {
+      const curEl = document.getElementById("lyricCurrentLine");
+      const nextEl = document.getElementById("lyricNextLine");
+      const badgeEl = document.getElementById("lyricsSyncBadge");
+      const winBadgeEl = document.getElementById("lyricWindowSummaryBadge");
+      if (!curEl || !nextEl || !deck || !deck.track) return;
+
+      if (winBadgeEl) {
+        winBadgeEl.textContent = deck.stanzaLabel || "Smart Tune sizing...";
+      }
+
+      if (deck.hasSyncedLyrics && deck.lyrics.length > 0) {
+        badgeEl.textContent = state.cutMode === "FULL_SONG" ? "SYNCED LYRICS · FULL SONG" : "SYNCED LYRICS · SMART TUNE";
+        let activeIdx = 0;
+        for (let i = 0; i < deck.lyrics.length; i++) {
+          if (deck.lyrics[i].time <= currentTimeSec + 0.25) {
+            activeIdx = i;
+          } else {
+            break;
+          }
+        }
+        const curLine = deck.lyrics[activeIdx];
+        const nextLine = deck.lyrics[activeIdx + 1];
+        curEl.textContent = curLine ? curLine.text : deck.track.title;
+        nextEl.textContent = nextLine ? nextLine.text : "Natural stanza finish → crossfade queued";
+      } else if (deck.plainLyrics) {
+        badgeEl.textContent = state.cutMode === "FULL_SONG" ? "FULL SONG · LYRICS" : "SMART TUNE · LYRICS";
+        const lines = deck.plainLyrics.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const ratio = deck.el.duration ? Math.min(0.95, currentTimeSec / deck.el.duration) : 0.2;
+        const idx = Math.min(lines.length - 1, Math.floor(ratio * lines.length));
+        curEl.textContent = lines[idx] || deck.track.title;
+        nextEl.textContent = lines[idx + 1] || deck.track.artist;
+      } else {
+        badgeEl.textContent = state.cutMode === "FULL_SONG" ? "FULL LENGTH STREAM" : "SMART TUNE PHRASE LOCK";
+        curEl.textContent = `${deck.track.title} — ${deck.track.artist}`;
+        nextEl.textContent = `Window: ${deck.stanzaLabel || "Smart Tune"} · Seamless auto-crossfade`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * DUAL-DECK PRE-BUFFERING & PHRASE CROSSFADE ENGINE
+     * =========================================================================
+     */
+    function loadTrackToDeck(deckId, track, withCors = true) {
+      const deck = decks[deckId];
+      if (!track) return;
+
+      deck.track = track;
+      deck.status = "BUFFERING";
+      deck.elapsed = 0;
+      deck.lyrics = [];
+      deck.plainLyrics = "";
+      deck.hasSyncedLyrics = false;
+      deck.lyricSnapped = false;
+      resetDeckDsp(deckId);
+
+      const initWin = calculateLyricAdaptiveWindow(deck, track.durationSec);
+      deck.cueIn = initWin.cueIn;
+      deck.cueOut = initWin.cueOut;
+      deck.stanzaLabel = initWin.stanzaLabel;
+      fetchAndAttachLyrics(deckId, track);
+
+      const audio = deck.el;
+      audio.pause();
+      if (withCors && !track.isLocalFile) {
+        audio.crossOrigin = "anonymous";
+      } else {
+        audio.removeAttribute("crossorigin");
+      }
+
+      audio.src = track.streamUrl;
+      audio.preload = "auto";
+      audio.load();
+
+      if (deckId !== state.activeDeck) {
+        updateUpNextCard();
+      }
+
+      audio.onloadedmetadata = () => {
+        const win = calculateLyricAdaptiveWindow(deck, audio.duration);
+        deck.cueIn = win.cueIn;
+        deck.cueOut = win.cueOut;
+        deck.stanzaLabel = win.stanzaLabel;
+        try {
+          audio.currentTime = deck.cueIn;
+        } catch (e) {}
+        if (deckId === state.activeDeck) updateNowPlayingUI();
+        else updateUpNextCard();
+      };
+
+      const onBuffered = () => {
+        if (deck.status === "BUFFERING") {
+          deck.status = "READY";
+          if (deckId !== state.activeDeck) updateUpNextCard();
+        }
+      };
+
+      audio.oncanplaythrough = onBuffered;
+      audio.oncanplay = onBuffered;
+
+      audio.onerror = () => {
+        if (withCors && !track.isLocalFile) {
+          loadTrackToDeck(deckId, track, false);
+          return;
+        }
+        deck.status = "IDLE";
+        deck.track = null;
+        if (deckId !== state.activeDeck) {
+          loadNextIntoStandbyDeck();
+        } else if (state.isPlaying) {
+          const fallback = popNextFromQueue();
+          if (fallback) {
+            loadTrackToDeck(deckId, fallback, true);
+            startDeck(deckId, 1.0);
+          }
+        }
+      };
+    }
+
+    function loadNextIntoStandbyDeck() {
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      const nextTrack = popNextFromQueue();
+      if (nextTrack) {
+        loadTrackToDeck(standbyId, nextTrack, true);
+      }
+    }
+
+    function startDeck(deckId, initialVol = 1.0) {
+      const deck = decks[deckId];
+      if (!deck || !deck.track) return;
+      initWebAudioGraph();
+
+      try {
+        if (deck.el.currentTime < deck.cueIn - 0.5) {
+          deck.el.currentTime = deck.cueIn;
+        }
+      } catch (e) {}
+
+      setDeckVolume(deckId, initialVol);
+      deck.status = "PLAYING";
+      deck.lastTick = performance.now();
+
+      deck.el.play().catch(() => {
+        state.isPlaying = false;
+        updatePlayButtonUI();
+        showToast("Tap Start 24/7 Auto-DJ to enable browser audio");
+      });
+    }
+
+    async function toggleAutoDjPlayback() {
+      initWebAudioGraph();
+
+      if (!state.isPlaying) {
+        const active = decks[state.activeDeck];
+        if (!active.track) {
+          if (state.queue.length === 0) await replenishQueue(false);
+          const first = popNextFromQueue();
+          if (first) loadTrackToDeck(state.activeDeck, first, true);
+        }
+
+        const standbyId = state.activeDeck === "A" ? "B" : "A";
+        if (!decks[standbyId].track) {
+          loadNextIntoStandbyDeck();
+        }
+
+        state.isPlaying = true;
+        startDeck(state.activeDeck, 1.0);
+        updateNowPlayingUI();
+        updateUpNextCard();
+        updatePlayButtonUI();
+      } else {
+        state.isPlaying = false;
+        decks.A.el.pause();
+        decks.B.el.pause();
+        updatePlayButtonUI();
+      }
+    }
+
+    function beginCrossfade(durationSec = 4.2) {
+      if (state.isCrossfading) return;
+      const outId = state.activeDeck;
+      const inId = outId === "A" ? "B" : "A";
+
+      if (!decks[inId].track) {
+        loadNextIntoStandbyDeck();
+      }
+      if (!decks[inId].track) return;
+
+      state.isCrossfading = true;
+      state.crossfadeStart = performance.now();
+      state.crossfadeDuration = durationSec;
+      decks[outId].status = "FADING_OUT";
+
+      startDeck(inId, 0.0);
+      showToast(`Crossfading (${decks[inId].stanzaLabel}) → ${decks[inId].track.title}`);
+    }
+
+    function finishCrossfade() {
+      const oldId = state.activeDeck;
+      const newId = oldId === "A" ? "B" : "A";
+
+      decks[oldId].el.pause();
+      decks[oldId].status = "IDLE";
+      decks[oldId].track = null;
+      resetDeckDsp(oldId);
+
+      state.activeDeck = newId;
+      state.isCrossfading = false;
+      setDeckVolume(newId, 1.0);
+      resetDeckDsp(newId);
+
+      const slider = document.getElementById("manualCrossfader");
+      if (slider) slider.value = newId === "A" ? 0 : 100;
+
+      updateNowPlayingUI();
+      loadNextIntoStandbyDeck();
+    }
+
+    function triggerManualCrossfade() {
+      if (!state.isPlaying) {
+        toggleAutoDjPlayback();
+        return;
+      }
+      if (!state.isCrossfading) {
+        beginCrossfade(2.8);
+      }
+    }
+
+    function swapNextTrack() {
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      const replacement = popNextFromQueue();
+      if (replacement) {
+        loadTrackToDeck(standbyId, replacement, true);
+        showToast(`Swapped UP NEXT → ${replacement.title}`);
+      }
+    }
+
+    function engineLoop(now) {
+      if (state.isPlaying) {
+        const active = decks[state.activeDeck];
+        const segLen = Math.max(12, (active.cueOut - active.cueIn) || 65);
+
+        if (active.status === "PLAYING" || active.status === "FADING_OUT") {
+          const dt = Math.min((now - active.lastTick) / 1000, 0.25);
+          active.lastTick = now;
+
+          if (!active.el.paused) {
+            active.elapsed += dt;
+          }
+
+          if (!state.isCrossfading && active.elapsed < 0.9) {
+            setDeckVolume(state.activeDeck, Math.min(1, 0.3 + (active.elapsed / 0.9) * 0.7));
+          }
+
+          let remaining = Math.max(0, segLen - active.elapsed);
+          if (active.el.duration && !isNaN(active.el.duration) && active.el.duration > 4) {
+            const streamRemaining = Math.max(0, active.el.duration - active.el.currentTime);
+            remaining = Math.min(remaining, streamRemaining);
+          }
+
+          const effectiveTotal = Math.max(1, active.elapsed + remaining);
+          const pct = Math.min(100, (active.elapsed / effectiveTotal) * 100);
+          document.getElementById("nowProgressBar").style.width = `${pct}%`;
+          document.getElementById("nowElapsed").textContent = formatTime(active.elapsed);
+          document.getElementById("nowRemaining").textContent = `-${formatTime(remaining)}`;
+
+          updateLiveLyricsUI(active, active.el.currentTime || 0);
+
+          if (!state.isCrossfading) {
+            const standby = decks[state.activeDeck === "A" ? "B" : "A"];
+            const statusStr = standby.status === "READY" ? "Standby cued" : "Pre-buffering";
+            document.getElementById("crossfadeCountdownLabel").textContent = `${statusStr} · Mix in ${Math.ceil(remaining)}s`;
+
+            if (remaining <= 4.2) {
+              beginCrossfade(4.2);
+            }
+          }
+        }
+
+        if (state.isCrossfading) {
+          const elapsedFade = (now - state.crossfadeStart) / 1000;
+          const rawT = Math.min(1, elapsedFade / state.crossfadeDuration);
+          const t = rawT * rawT * (3 - 2 * rawT);
+          const outId = state.activeDeck;
+          const inId = outId === "A" ? "B" : "A";
+
+          setDeckVolume(outId, Math.cos(t * 0.5 * Math.PI));
+          setDeckVolume(inId, Math.sin(t * 0.5 * Math.PI));
+          applyTransitionDsp(outId, inId, t);
+
+          const slider = document.getElementById("manualCrossfader");
+          if (slider) {
+            slider.value = outId === "A" ? Math.round(t * 100) : Math.round((1 - t) * 100);
+          }
+
+          if (rawT >= 1) {
+            finishCrossfade();
+          }
+        }
+      }
+
+      renderVisualizerBars();
+      requestAnimationFrame(engineLoop);
+    }
+
+    setInterval(() => {
+      if (!state.isPlaying) return;
+      const active = decks[state.activeDeck];
+      if (active && active.track && !state.isCrossfading) {
+        if (Math.abs(active.el.currentTime - state.lastObservedTime) < 0.04) {
+          state.stallCount++;
+          if (state.stallCount >= 5) {
+            state.stallCount = 0;
+            showToast("Stream stalled — switching to pre-buffered deck");
+            beginCrossfade(2.0);
+          }
+        } else {
+          state.stallCount = 0;
+          state.lastObservedTime = active.el.currentTime;
+        }
+      }
+    }, 500);
+
+    /**
+     * =========================================================================
+     * LANGUAGE, HORIZONTAL 24 PARTY MODES & SUB-EVENTS CONTROLS
+     * =========================================================================
+     */
+    function renderLanguagePills() {
+      const container = document.getElementById("languagePillsContainer");
+      if (!container) return;
+      container.innerHTML = LANGUAGES.map(lang => {
+        const active = state.selectedLanguages.has(lang.id);
+        const cls = active
+          ? "px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/20 transition active:scale-95"
+          : "px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#11131b] hover:bg-[#191c28] text-zinc-300 border border-[#222736] transition active:scale-95";
+        return `
+          <button onclick="toggleLanguage('${lang.id}')" class="${cls}">
+            <span>${lang.label}</span>
+            <span class="ml-1 text-[10px] opacity-75 font-mono-tech">(${lang.sub})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    async function toggleLanguage(langId) {
+      if (langId === "ALL_MIX") {
+        state.selectedLanguages = new Set(["ALL_MIX"]);
+      } else {
+        state.selectedLanguages.delete("ALL_MIX");
+        if (state.selectedLanguages.has(langId)) {
+          state.selectedLanguages.delete(langId);
+          if (state.selectedLanguages.size === 0) {
+            state.selectedLanguages.add("ALL_MIX");
+          }
+        } else {
+          state.selectedLanguages.add(langId);
+        }
+      }
+
+      renderLanguagePills();
+      updateContextHeaderSummary();
+      state.queryCursor = 0;
+      state.queue = [];
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      decks[standbyId].track = null;
+      decks[standbyId].status = "IDLE";
+      updateUpNextCard();
+      renderUpcomingQueue();
+
+      const names = Array.from(state.selectedLanguages)
+        .map(id => (LANGUAGES.find(l => l.id === id) || {}).label)
+        .join(" + ");
+      showToast(`Language Filter: ${names}`);
+      await replenishQueue(false);
+      loadNextIntoStandbyDeck();
+      if (!state.isPlaying && state.queue.length > 0) {
+        const first = popNextFromQueue();
+        if (first) {
+          loadTrackToDeck(state.activeDeck, first, true);
+          updateNowPlayingUI();
+        }
+      }
+    }
+
+    function renderPartyModesGrid() {
+      const grid = document.getElementById("partyModesGrid");
+      const countHeader = document.getElementById("modesHeaderCountLabel");
+      if (countHeader) {
+        countHeader.textContent = `PARTY MODES (${PARTY_MODES.length}) · SWIPE →`;
+      }
+
+      grid.innerHTML = PARTY_MODES.map(party => {
+        const isSelected = state.activePartyId === party.id;
+        const isExpanded = isSelected && state.isDrawerOpen;
+        const borderStyle = isSelected
+          ? `border-color: ${party.accentHex}; background-color: rgba(${party.accentRgb}, 0.16);`
+          : "";
+
+        return `
+          <button onclick="handlePartyModeClick('${party.id}')"
+            style="${borderStyle}"
+            class="snap-start shrink-0 w-36 sm:w-44 text-left px-3 py-2 rounded-xl bg-[#11131b] hover:bg-[#171b27] border border-[#1e222f] transition active:scale-95 flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${party.accentHex}"></span>
+              <span class="text-[9px] font-mono-tech text-zinc-400 truncate">${party.shortSub}</span>
+            </div>
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-xs font-bold ${isSelected ? "text-white" : "text-zinc-200"} truncate">${party.name}</span>
+              <svg class="w-3 h-3 shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180 text-white" : "text-zinc-500"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function togglePartyModesVisibility() {
+      state.areModesHidden = !state.areModesHidden;
+      const bodyEl = document.getElementById("partyModesCollapsibleBody");
+      const btnText = document.getElementById("toggleModesBtnText");
+      const btnChevron = document.getElementById("toggleModesBtnChevron");
+      const hintEl = document.getElementById("subEventStatusHint");
+
+      if (state.areModesHidden) {
+        bodyEl.classList.add("hidden");
+        btnText.textContent = "Show Modes";
+        btnChevron.classList.add("rotate-180");
+        const { partyObj, subObj } = getActiveModeContext();
+        hintEl.textContent = `Active: ${partyObj.name}${subObj ? ` · ${subObj.name}` : ""}`;
+      } else {
+        bodyEl.classList.remove("hidden");
+        btnText.textContent = "Hide Modes";
+        btnChevron.classList.remove("rotate-180");
+        hintEl.textContent = "Swipe sideways & tap any mode for sub-events";
+      }
+    }
+
+    async function handlePartyModeClick(partyId) {
+      const party = PARTY_MODES.find(p => p.id === partyId);
+      if (!party) return;
+
+      if (state.activePartyId === partyId && state.isDrawerOpen) {
+        closeSubEventsDrawer();
+        return;
+      }
+
+      const isNewParty = state.activePartyId !== partyId;
+      state.activePartyId = partyId;
+      state.isDrawerOpen = true;
+      if (isNewParty) {
+        state.activeSubEventId = null;
+      }
+
+      applyPartyTheme(party);
+      renderPartyModesGrid();
+      renderSubEventsDrawer(party);
+      updateContextHeaderSummary();
+
+      if (isNewParty) {
+        if (state.cutMode !== "FULL_SONG") {
+          setCutMode(party.defaultCut, true);
+        }
+        setTransitionFx(party.defaultFx, true);
+        state.queryCursor = 0;
+        state.queue = [];
+        const standbyId = state.activeDeck === "A" ? "B" : "A";
+        decks[standbyId].track = null;
+        decks[standbyId].status = "IDLE";
+        updateUpNextCard();
+        renderUpcomingQueue();
+
+        showToast(`${party.name} activated — syncing mode tracks...`);
+        await replenishQueue(false);
+        loadNextIntoStandbyDeck();
+        if (!state.isPlaying && state.queue.length > 0) {
+          const first = popNextFromQueue();
+          if (first) {
+            loadTrackToDeck(state.activeDeck, first, true);
+            updateNowPlayingUI();
+          }
+        }
+      }
+    }
+
+    function renderSubEventsDrawer(party) {
+      const drawer = document.getElementById("subEventsDrawer");
+      const titleEl = document.getElementById("drawerPartyTitle");
+      const badgeEl = document.getElementById("drawerActiveSubBadge");
+      const grid = document.getElementById("subEventsPillsGrid");
+      const hintEl = document.getElementById("subEventStatusHint");
+
+      drawer.classList.remove("hidden");
+      titleEl.textContent = `${party.name.toUpperCase()} SUB-EVENTS (${party.subEvents.length}):`;
+      titleEl.style.color = party.accentHex;
+      hintEl.textContent = `Showing ${party.subEvents.length} sub-events for ${party.name}`;
+
+      const activeSubObj = party.subEvents.find(s => s.id === state.activeSubEventId);
+      badgeEl.textContent = activeSubObj ? `Active: ${activeSubObj.name}` : `All ${party.name} Mix`;
+
+      const allMixActive = !state.activeSubEventId;
+      const allMixStyle = allMixActive
+        ? `border-color: ${party.accentHex}; background-color: rgba(${party.accentRgb}, 0.18); color: #ffffff;`
+        : "";
+
+      const allMixCard = `
+        <button onclick="selectAllModeMix('${party.id}')"
+          style="${allMixStyle}"
+          class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-[#12151f] hover:bg-[#191d2b] border border-[#232838] text-xs font-bold text-zinc-300 transition active:scale-95 flex items-center gap-2">
+          <span>All ${party.name} Mix</span>
+          <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${allMixActive ? party.accentHex : '#52525b'}"></span>
+        </button>
+      `;
+
+      const subCards = party.subEvents.map(sub => {
+        const isSubActive = state.activeSubEventId === sub.id;
+        const styleAttr = isSubActive
+          ? `border-color: ${party.accentHex}; background-color: rgba(${party.accentRgb}, 0.18); color: #ffffff;`
+          : "";
+        return `
+          <button onclick="selectSubEvent('${party.id}', '${sub.id}')"
+            style="${styleAttr}"
+            class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-[#12151f] hover:bg-[#191d2b] border border-[#232838] text-xs font-bold text-zinc-300 transition active:scale-95 flex items-center gap-2">
+            <span>${sub.name}</span>
+            <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${isSubActive ? party.accentHex : '#52525b'}"></span>
+          </button>
+        `;
+      }).join("");
+
+      grid.innerHTML = allMixCard + subCards;
+    }
+
+    function closeSubEventsDrawer() {
+      state.isDrawerOpen = false;
+      document.getElementById("subEventsDrawer").classList.add("hidden");
+      document.getElementById("subEventStatusHint").textContent = "Swipe sideways & tap any mode for sub-events";
+      renderPartyModesGrid();
+    }
+
+    async function selectAllModeMix(partyId) {
+      const party = PARTY_MODES.find(p => p.id === partyId);
+      if (!party) return;
+
+      state.activePartyId = partyId;
+      state.activeSubEventId = null;
+      renderSubEventsDrawer(party);
+      updateContextHeaderSummary();
+
+      state.queryCursor = 0;
+      state.queue = [];
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      decks[standbyId].track = null;
+      decks[standbyId].status = "IDLE";
+      updateUpNextCard();
+      renderUpcomingQueue();
+
+      showToast(`All ${party.name} Mix loaded!`);
+      await replenishQueue(false);
+      loadNextIntoStandbyDeck();
+      if (!state.isPlaying && state.queue.length > 0) {
+        const first = popNextFromQueue();
+        if (first) {
+          loadTrackToDeck(state.activeDeck, first, true);
+          updateNowPlayingUI();
+        }
+      }
+    }
+
+    async function selectSubEvent(partyId, subId) {
+      const party = PARTY_MODES.find(p => p.id === partyId);
+      if (!party) return;
+      const sub = party.subEvents.find(s => s.id === subId);
+      if (!sub) return;
+
+      state.activePartyId = partyId;
+      state.activeSubEventId = subId;
+      renderSubEventsDrawer(party);
+      updateContextHeaderSummary();
+
+      state.queryCursor = 0;
+      state.queue = [];
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      decks[standbyId].track = null;
+      decks[standbyId].status = "IDLE";
+      updateUpNextCard();
+      renderUpcomingQueue();
+
+      showToast(`${party.name} → ${sub.name} songs loaded!`);
+      await replenishQueue(false);
+      loadNextIntoStandbyDeck();
+      if (!state.isPlaying && state.queue.length > 0) {
+        const first = popNextFromQueue();
+        if (first) {
+          loadTrackToDeck(state.activeDeck, first, true);
+          updateNowPlayingUI();
+        }
+      }
+    }
+
+    function applyPartyTheme(party) {
+      document.documentElement.style.setProperty("--party-accent", party.accentHex);
+      document.documentElement.style.setProperty("--party-accent-rgb", party.accentRgb);
+
+      const backdrop = document.getElementById("ambientBackdrop");
+      backdrop.style.background = `radial-gradient(ellipse 70% 55% at 50% -10%, rgba(${party.accentRgb}, 0.45), transparent)`;
+
+      document.getElementById("artOuterRing").style.borderColor = `rgba(${party.accentRgb}, 0.45)`;
+      document.getElementById("nowSubEventPill").style.color = party.accentHex;
+    }
+
+    function renderVibeTuners() {
+      const container = document.getElementById("vibeTuneContainer");
+      container.innerHTML = VIBE_TUNERS.map(v => {
+        const active = state.activeVibeTuner === v.id;
+        const cls = active
+          ? "px-3 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap bg-emerald-500 text-zinc-950 transition"
+          : "px-3 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[#11131b] hover:bg-[#191c28] text-zinc-300 border border-[#1e222f] transition";
+        return `<button onclick="selectVibeTuner('${v.id}')" class="${cls}">${v.label}</button>`;
+      }).join("");
+    }
+
+    async function selectVibeTuner(vibeId) {
+      state.activeVibeTuner = vibeId;
+      renderVibeTuners();
+
+      if (state.cutMode === "SMART_TUNE") {
+        ["A", "B"].forEach(id => {
+          const d = decks[id];
+          if (d && d.track) {
+            const win = calculateLyricAdaptiveWindow(d, d.el.duration);
+            d.cueIn = win.cueIn;
+            d.cueOut = win.cueOut;
+            d.stanzaLabel = win.stanzaLabel;
+          }
+        });
+        updateNowPlayingUI();
+        updateUpNextCard();
+      }
+
+      state.queryCursor = 0;
+      state.queue = [];
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      decks[standbyId].track = null;
+      decks[standbyId].status = "IDLE";
+      updateUpNextCard();
+      renderUpcomingQueue();
+
+      const v = VIBE_TUNERS.find(x => x.id === vibeId);
+      const durInfo = v ? `${v.minSec}s–${v.maxSec}s` : "";
+      showToast(`Vibe Tune: ${v ? v.label : vibeId} (Smart Length: ${durInfo})`);
+      await replenishQueue(false);
+      loadNextIntoStandbyDeck();
+    }
+
+    function setCutMode(mode, silent = false) {
+      state.cutMode = mode;
+      document.querySelectorAll(".cut-btn").forEach(btn => {
+        const active = btn.getAttribute("data-cut") === mode;
+        btn.className = active
+          ? "cut-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-bold bg-amber-500 text-zinc-950 transition"
+          : "cut-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition";
+      });
+
+      ["A", "B"].forEach(id => {
+        const d = decks[id];
+        if (d && d.track) {
+          const win = calculateLyricAdaptiveWindow(d, d.el.duration);
+          d.cueIn = win.cueIn;
+          d.cueOut = win.cueOut;
+          d.stanzaLabel = win.stanzaLabel;
+          if (mode === "FULL_SONG" && id === state.activeDeck && d.elapsed < 8) {
+            try { d.el.currentTime = 0; } catch (e) {}
+          }
+        }
+      });
+
+      updateNowPlayingUI();
+      updateUpNextCard();
+      if (!silent) {
+        const labelMap = {
+          SMART_TUNE: "Smart Tune (Auto-sizes to Vibe Tune)",
+          LYRIC_SHORT: "1 Stanza Quick Mix (32s–50s)",
+          LYRIC_EXTENDED: "2 Stanzas Extended (78s–118s)",
+          FULL_SONG: "Full Song Playback (0:00 → Outro)"
+        };
+        showToast(`Length Mode: ${labelMap[mode] || mode}`);
+      }
+    }
+
+    function setTransitionFx(fx, silent = false) {
+      state.transitionFx = fx;
+      document.querySelectorAll(".fx-btn").forEach(btn => {
+        const active = btn.getAttribute("data-fx") === fx;
+        btn.className = active
+          ? "fx-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition"
+          : "fx-btn py-1.5 rounded-xl text-[10px] font-mono-tech font-semibold bg-[#181b26] text-zinc-300 border border-[#262b3b] transition";
+      });
+      if (!silent) showToast(`Crossfade Style: ${fx.replace(/_/g, " ")}`);
+    }
+
+    function handleManualCrossfader(val) {
+      const ratio = Number(val) / 100;
+      setDeckVolume("A", Math.cos(ratio * 0.5 * Math.PI));
+      setDeckVolume("B", Math.sin(ratio * 0.5 * Math.PI));
+    }
+
+    function handleMasterVolume(val) {
+      state.masterVolume = Number(val) / 100;
+      document.getElementById("masterVolLabel").textContent = `${val}%`;
+      if (!state.isCrossfading) {
+        setDeckVolume(state.activeDeck, 1.0);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * LIVE SEARCH & QUEUE INJECTION
+     * =========================================================================
+     */
+    let searchDebounceTimer = null;
+
+    function openSearchDropdown() {
+      const q = document.getElementById("songSearchInput").value.trim();
+      if (q.length > 0) {
+        document.getElementById("searchResultsPanel").classList.remove("hidden");
+      }
+    }
+
+    function closeSearchDropdown() {
+      document.getElementById("searchResultsPanel").classList.add("hidden");
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("songSearchInput");
+      input.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      closeSearchDropdown();
+    }
+
+    function handleSearchInput(val) {
+      const trimmed = val.trim();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (trimmed.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+        closeSearchDropdown();
+        return;
+      }
+
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        executeLiveSearch(trimmed);
+      }, 280);
+    }
+
+    async function executeLiveSearch(query) {
+      const panel = document.getElementById("searchResultsPanel");
+      const listEl = document.getElementById("searchResultsList");
+      const statusEl = document.getElementById("searchStatusLabel");
+
+      panel.classList.remove("hidden");
+      statusEl.textContent = `Searching "${query}"...`;
+      listEl.innerHTML = `<div class="py-6 text-center text-xs text-zinc-400">Searching catalog...</div>`;
+
+      const qLower = query.toLowerCase();
+      const localHits = state.localUploads.filter(t =>
+        t.title.toLowerCase().includes(qLower) || t.artist.toLowerCase().includes(qLower)
+      );
+
+      const isEnglishOnly = state.selectedLanguages.size === 1 && state.selectedLanguages.has("ENGLISH");
+      const saavnHits = await fetchFullLengthSaavnCatalog(query, isEnglishOnly ? "ENGLISH" : "FULL TRACK", isEnglishOnly ? ["english"] : null);
+      const rawOnlineHits = saavnHits.length > 0
+        ? saavnHits
+        : await fetchItunesCatalog(query, isEnglishOnly ? "us" : "in", isEnglishOnly ? "ENGLISH" : "SEARCH HIT");
+
+      const dedupedSearchMap = new Map();
+      for (const track of [...localHits, ...rawOnlineHits]) {
+        const canon = track.canonicalTitle || normalizeSongTitle(track.title);
+        if (!canon) continue;
+        if (!dedupedSearchMap.has(canon)) {
+          dedupedSearchMap.set(canon, track);
+        } else {
+          const existing = dedupedSearchMap.get(canon);
+          if (track.title.length < existing.title.length) {
+            dedupedSearchMap.set(canon, track);
+          }
+          state.duplicatesFilteredCount++;
+        }
+      }
+      updateAntiRepeatBadge();
+
+      state.searchResults = Array.from(dedupedSearchMap.values());
+      statusEl.textContent = `${state.searchResults.length} unique results for "${query}"`;
+
+      if (state.searchResults.length === 0) {
+        listEl.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500">No tracks found. Try another song or artist name.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.searchResults.map((track, idx) => `
+        <div class="p-2 rounded-xl bg-[#090b10] hover:bg-[#141722] border border-[#1e222f] flex items-center justify-between gap-2.5 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${track.artwork}"
+              onerror="this.src='https://placehold.co/120x120/11131b/f59e0b?text=SONG'"
+              alt="Art"
+              class="w-10 h-10 rounded-lg object-cover border border-white/10 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(track.title)}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${escapeHtml(track.artist)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="injectSearchPlayNext(${idx})"
+              class="px-2.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-extrabold text-[11px] transition active:scale-95">
+              Play Next
+            </button>
+            <button onclick="injectSearchAddQueue(${idx})"
+              class="px-2.5 py-1.5 rounded-lg bg-[#1a1e2b] hover:bg-[#24293b] border border-[#2d3347] text-zinc-200 font-semibold text-[11px] transition active:scale-95">
+              + Queue
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function injectSearchPlayNext(idx) {
+      const selected = state.searchResults[idx];
+      if (!selected) return;
+
+      const copy = {
+        ...selected,
+        id: `${selected.id}_${Date.now()}`,
+        canonicalTitle: selected.canonicalTitle || normalizeSongTitle(selected.title),
+        primaryArtist: selected.primaryArtist || getPrimaryArtistNormalized(selected.artist)
+      };
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+
+      if (decks[standbyId].track) {
+        state.queue.unshift(decks[standbyId].track);
+      }
+
+      recordPlayedCanonicalTitle(copy);
+      loadTrackToDeck(standbyId, copy, true);
+      renderUpcomingQueue();
+      closeSearchDropdown();
+      showToast(`UP NEXT #1 → ${copy.title} (Smart Tune Cued)`);
+    }
+
+    function injectSearchAddQueue(idx) {
+      const selected = state.searchResults[idx];
+      if (!selected) return;
+      const copy = {
+        ...selected,
+        id: `${selected.id}_${Date.now()}`,
+        canonicalTitle: selected.canonicalTitle || normalizeSongTitle(selected.title),
+        primaryArtist: selected.primaryArtist || getPrimaryArtistNormalized(selected.artist)
+      };
+      if (isDuplicateTrack(copy)) {
+        showToast(`Already in queue or recently played: ${copy.title}`);
+        return;
+      }
+      state.queue.push(copy);
+      renderUpcomingQueue();
+      showToast(`Added to queue: ${copy.title}`);
+    }
+
+    /**
+     * =========================================================================
+     * LOCAL MP3 UPLOAD WITH WEB AUDIO API RMS HIGH-ENERGY HOOK DETECTION
+     * =========================================================================
+     */
+    async function handleLocalAudioUpload(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      showToast(`Analyzing ${fileList.length} MP3 file(s) for chorus lock...`);
+
+      for (const file of Array.from(fileList)) {
+        const blobUrl = URL.createObjectURL(file);
+        const cleanTitle = file.name.replace(/\.[^/.]+$/, "");
+        let detectedCueIn = 15;
+        let durationSec = 210;
+
+        try {
+          const arrayBuf = await file.arrayBuffer();
+          const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const audioBuf = await tempCtx.decodeAudioData(arrayBuf);
+          durationSec = audioBuf.duration;
+
+          const chan = audioBuf.getChannelData(0);
+          const sr = audioBuf.sampleRate;
+          const totalSecs = Math.floor(durationSec);
+          const windowSec = Math.min(65, Math.max(20, totalSecs - 5));
+
+          if (totalSecs > windowSec + 5) {
+            const secRms = new Float32Array(totalSecs);
+            for (let s = 0; s < totalSecs; s++) {
+              let sum = 0;
+              const start = s * sr;
+              const end = Math.min(chan.length, start + sr);
+              for (let i = start; i < end; i += 16) {
+                sum += chan[i] * chan[i];
+              }
+              secRms[s] = Math.sqrt(sum / ((end - start) / 16));
+            }
+
+            let bestSum = -1;
+            let bestStart = 0;
+            for (let s = 0; s <= totalSecs - windowSec; s++) {
+              let winSum = 0;
+              for (let k = 0; k < windowSec; k++) winSum += secRms[s + k];
+              if (winSum > bestSum) {
+                bestSum = winSum;
+                bestStart = s;
+              }
+            }
+            detectedCueIn = bestStart;
+          }
+          tempCtx.close();
+        } catch (err) {
+          detectedCueIn = 12;
+        }
+
+        const localTrack = {
+          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title: cleanTitle,
+          canonicalTitle: normalizeSongTitle(cleanTitle) || cleanTitle.toLowerCase(),
+          primaryArtist: "local mp3 upload",
+          artist: "Local MP3 Upload",
+          genre: "Local Audio",
+          languageBadge: "LOCAL MP3",
+          artwork: "https://placehold.co/600x600/11131b/10b981?text=LOCAL+MP3",
+          streamUrl: blobUrl,
+          bpm: 124,
+          durationSec,
+          detectedCueIn,
+          isLocalFile: true,
+          isFullLength: true
+        };
+
+        state.localUploads.unshift(localTrack);
+        state.queue.unshift(localTrack);
+      }
+
+      renderUpcomingQueue();
+      showToast(`Added ${fileList.length} local track(s)!`);
+    }
+
+    /**
+     * =========================================================================
+     * UI UPDATES & LIVE VISUALIZER
+     * =========================================================================
+     */
+    function updateContextHeaderSummary() {
+      const party = PARTY_MODES.find(p => p.id === state.activePartyId) || PARTY_MODES[0];
+      const sub = state.activeSubEventId
+        ? party.subEvents.find(s => s.id === state.activeSubEventId)
+        : null;
+      const langNames = Array.from(state.selectedLanguages)
+        .map(id => (LANGUAGES.find(l => l.id === id) || {}).label)
+        .join(", ");
+
+      const modeText = sub ? `${party.name} (${sub.name})` : party.name;
+      document.getElementById("activeContextSummary").innerHTML =
+        `Mode: <span style="color:${party.accentHex}" class="font-semibold">${escapeHtml(modeText)}</span> · Lang: <span class="text-zinc-200">${escapeHtml(langNames)}</span>`;
+    }
+
+    function updateNowPlayingUI() {
+      const active = decks[state.activeDeck];
+      if (!active || !active.track) return;
+      const t = active.track;
+
+      document.getElementById("activeDeckBadge").textContent = `DECK ${state.activeDeck} LIVE`;
+      document.getElementById("nowLanguageBadge").textContent = t.languageBadge || "MIX";
+      document.getElementById("nowBpmBadge").textContent = `${t.bpm} BPM`;
+      document.getElementById("nowTitle").textContent = t.title;
+      document.getElementById("nowArtist").textContent = t.artist;
+      document.getElementById("nowArtwork").src = t.artwork || "https://placehold.co/600x600/11131b/f59e0b?text=PREMX+DJ";
+
+      const dynSec = Math.max(12, Math.round((active.cueOut - active.cueIn) || 65));
+      document.getElementById("nowHookModeBadge").textContent = active.stanzaLabel || `${dynSec}s SMART TUNE`;
+
+      const winBadge = document.getElementById("lyricWindowSummaryBadge");
+      if (winBadge) winBadge.textContent = active.stanzaLabel || `${dynSec}s Window`;
+
+      const winLabel = document.getElementById("nowWindowLabel");
+      if (winLabel) {
+        winLabel.textContent = state.cutMode === "FULL_SONG"
+          ? "FULL SONG MODE · 0:00 TO NATURAL OUTRO"
+          : `SMART TUNE WINDOW (${formatTime(active.cueIn)} → ${formatTime(active.cueOut)})`;
+      }
+
+      const totalDur = (active.el.duration && !isNaN(active.el.duration)) ? active.el.duration : (t.durationSec || 220);
+      const leftPct = state.cutMode === "FULL_SONG" ? 0 : Math.min(35, Math.max(2, (active.cueIn / totalDur) * 100));
+      const rightPct = state.cutMode === "FULL_SONG" ? 0 : Math.min(40, Math.max(2, ((totalDur - active.cueOut) / totalDur) * 100));
+      const stanzaEl = document.getElementById("lyricStanzaHighlight");
+      if (stanzaEl) {
+        stanzaEl.style.left = `${leftPct}%`;
+        stanzaEl.style.right = `${rightPct}%`;
+      }
+
+      const party = PARTY_MODES.find(p => p.id === state.activePartyId);
+      const sub = party && state.activeSubEventId ? party.subEvents.find(s => s.id === state.activeSubEventId) : null;
+      document.getElementById("nowSubEventPill").textContent = sub ? sub.name.toUpperCase() : (party ? party.name.toUpperCase() : "SMART TUNE");
+    }
+
+    function updateUpNextCard() {
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      const standby = decks[standbyId];
+      const badge = document.getElementById("standbyBufferBadge");
+      const cueNote = document.getElementById("nextCueNote");
+
+      if (!standby || !standby.track) {
+        document.getElementById("nextTitle").textContent = "Loading next hit...";
+        document.getElementById("nextArtist").textContent = "Fetching full-length catalog";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> BUFFERING...`;
+        badge.className = "inline-flex items-center gap-1.5 text-[10px] font-mono-tech font-bold text-amber-400";
+        return;
+      }
+
+      const t = standby.track;
+      document.getElementById("nextTitle").textContent = t.title;
+      document.getElementById("nextArtist").textContent = t.artist;
+      document.getElementById("nextLanguageBadge").textContent = t.languageBadge || "MIX";
+      document.getElementById("nextBpmBadge").textContent = `${t.bpm} BPM`;
+      document.getElementById("nextArtwork").src = t.artwork || "https://placehold.co/300x300/11131b/06b6d4?text=UP+NEXT";
+
+      if (cueNote) {
+        cueNote.textContent = `${standby.stanzaLabel || "Smart tune cued"} · 4.2s bass-swap blend`;
+      }
+
+      if (standby.status === "READY") {
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PRE-BUFFERED &amp; READY`;
+        badge.className = "inline-flex items-center gap-1.5 text-[10px] font-mono-tech font-bold text-emerald-400";
+      } else {
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> BUFFERING DECK ${standbyId}`;
+        badge.className = "inline-flex items-center gap-1.5 text-[10px] font-mono-tech font-bold text-amber-400";
+      }
+    }
+
+    function renderUpcomingQueue() {
+      const list = document.getElementById("upcomingQueueList");
+      document.getElementById("queueCountBadge").textContent = `${state.queue.length} TRACKS`;
+
+      if (state.queue.length === 0) {
+        list.innerHTML = `<div class="py-8 text-center text-xs text-zinc-500">Auto-syncing fresh full-length tracks...</div>`;
+        return;
+      }
+
+      list.innerHTML = state.queue.slice(0, 18).map((track, idx) => `
+        <div class="p-2 rounded-2xl bg-[#0b0d13] hover:bg-[#141722] border border-[#1c202e] flex items-center justify-between gap-2.5 transition group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-5 text-center text-[11px] font-mono-tech text-zinc-500">#${idx + 2}</span>
+            <img src="${track.artwork}"
+              onerror="this.src='https://placehold.co/100x100/11131b/f59e0b?text=DJ'"
+              alt="Cover"
+              class="w-10 h-10 rounded-xl object-cover border border-white/10 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-zinc-100 truncate">${escapeHtml(track.title)}</p>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[10px] text-zinc-400 truncate">${escapeHtml(track.artist)}</span>
+                <span class="px-1.5 py-0.2 rounded bg-white/5 text-[9px] font-mono-tech text-amber-300 shrink-0">${escapeHtml(track.languageBadge || "MIX")}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="promoteQueueTrack(${idx})" title="Promote to UP NEXT #1"
+              class="px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-zinc-950 text-[10px] font-mono-tech font-bold transition">
+              Next
+            </button>
+            <button onclick="removeQueueTrack(${idx})" title="Remove"
+              class="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function promoteQueueTrack(index) {
+      const [picked] = state.queue.splice(index, 1);
+      if (!picked) return;
+      const standbyId = state.activeDeck === "A" ? "B" : "A";
+      if (decks[standbyId].track) {
+        state.queue.unshift(decks[standbyId].track);
+      }
+      loadTrackToDeck(standbyId, picked, true);
+      renderUpcomingQueue();
+      showToast(`Promoted to UP NEXT #1 → ${picked.title}`);
+    }
+
+    function removeQueueTrack(index) {
+      state.queue.splice(index, 1);
+      renderUpcomingQueue();
+      if (state.queue.length < 6) replenishQueue(false);
+    }
+
+    function updatePlayButtonUI() {
+      const btn = document.getElementById("mainPlayPauseBtn");
+      const icon = document.getElementById("playPauseIcon");
+      const label = document.getElementById("playPauseLabel");
+      const spinWrap = document.getElementById("artSpinWrapper");
+
+      if (state.isPlaying) {
+        label.textContent = "Pause Auto-DJ";
+        icon.innerHTML = `<path d="M6 5h4v14H6zm8 0h4v14h-4z" />`;
+        spinWrap.classList.add("vinyl-spinning");
+        btn.classList.remove("bg-amber-500", "hover:bg-amber-400");
+        btn.classList.add("bg-emerald-400", "hover:bg-emerald-300");
+      } else {
+        label.textContent = "Start 24/7 Auto-DJ";
+        icon.innerHTML = `<path d="M8 5v14l11-7z" />`;
+        spinWrap.classList.remove("vinyl-spinning");
+        btn.classList.remove("bg-emerald-400", "hover:bg-emerald-300");
+        btn.classList.add("bg-amber-500", "hover:bg-amber-400");
+      }
+    }
+
+    function renderVisualizerBars() {
+      const canvas = document.getElementById("visualizerCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+        canvas.width = Math.floor(rect.width) || 320;
+        canvas.height = Math.floor(rect.height) || 48;
+      }
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const barCount = 44;
+      const gap = 3;
+      const barW = Math.max(2, (w - (barCount - 1) * gap) / barCount);
+      let freqData = null;
+
+      if (state.analyser && state.isPlaying) {
+        freqData = new Uint8Array(state.analyser.frequencyBinCount);
+        state.analyser.getByteFrequencyData(freqData);
+      }
+
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--party-accent").trim() || "#f59e0b";
+
+      for (let i = 0; i < barCount; i++) {
+        let norm = 0.08;
+        if (state.isPlaying) {
+          if (freqData && freqData[i] > 0) {
+            norm = Math.max(0.1, freqData[i] / 255);
+          } else {
+            const t = performance.now() / 180;
+            norm = 0.18 + 0.55 * Math.abs(Math.sin(t + i * 0.35) * Math.cos(t * 0.7 - i * 0.2));
+          }
+        }
+        const barH = Math.max(4, norm * (h - 4));
+        const x = i * (barW + gap);
+        const y = h - barH;
+
+        ctx.fillStyle = i % 3 === 0 ? "#06b6d4" : accent;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, barH, 3);
+        ctx.fill();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      banner.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("click", (e) => {
+      const sc = document.getElementById("searchContainer");
+      if (sc && !sc.contains(e.target)) {
+        closeSearchDropdown();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * BOOT ENGINE ON WINDOW LOAD
+     * =========================================================================
+     */
+    window.onload = async () => {
+      renderLanguagePills();
+      renderPartyModesGrid();
+      renderVibeTuners();
+      applyPartyTheme(PARTY_MODES[0]);
+      updateContextHeaderSummary();
+      updateAntiRepeatBadge();
+      closeSubEventsDrawer();
+
+      await replenishQueue(false);
+      if (state.queue.length >= 2) {
+        const first = popNextFromQueue();
+        if (first) {
+          loadTrackToDeck("A", first, true);
+          updateNowPlayingUI();
+        }
+        loadNextIntoStandbyDeck();
+      }
+
+      requestAnimationFrame(engineLoop);
+    };
+  </script>
+</body>
+</html>
